@@ -12,6 +12,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![PWA](https://img.shields.io/badge/PWA-ready-5A0FC8?logo=pwa&logoColor=white)](https://web.dev/progressive-web-apps/)
 [![Tests](https://img.shields.io/badge/tests-Vitest%20%2B%20Playwright-6E9F18)](#-тесты)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 [**Открыть сайт**](https://receipt-split.ru/) · [**Репозиторий**](https://github.com/KnowerLife/RECEIPT-SPLIT) · [**Баг/идея**](https://github.com/KnowerLife/RECEIPT-SPLIT/issues) · [**Архитектура**](./ARCHITECTURE.md)
 
@@ -193,7 +194,7 @@ npm run test:e2e
 
 ## 📄 Лицензия
 
-Файл лицензии пока не добавлен. Если планируете открытое распространение, добавьте `LICENSE` (например, MIT) в корень репозитория.
+Распространяется по лицензии [MIT](./LICENSE).
 
 ---
 
