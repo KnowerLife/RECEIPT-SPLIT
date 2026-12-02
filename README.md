@@ -191,13 +191,6 @@ npm run test:e2e
 
 ---
 
-## 🙌 Благодарности
-
-- Идея UX вдохновлена [biller.gofmanvlad.com](https://biller.gofmanvlad.com/)
-- Логика расчёта ориентирована на [KnowerLife/calculator](https://github.com/KnowerLife/calculator)
-
----
-
 ## 📄 Лицензия
 
 Файл лицензии пока не добавлен. Если планируете открытое распространение, добавьте `LICENSE` (например, MIT) в корень репозитория.
