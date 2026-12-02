@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://receipt-split.ru/sitemap.xml

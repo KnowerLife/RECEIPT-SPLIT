@@ -1,0 +1,29 @@
+node_modules
+dist
+.DS_Store
+*.local
+coverage
+playwright-report
+test-results
+.vite
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# AI / agent tooling
+AGENTS.md
+CLAUDE.md
+.cursorrules
+.cursor/
+.claude/
+.opencode/
+.codex/
+.aider*
+.windsurfrules
+.clinerules
+.github/copilot-instructions.md
+.github/prompts/
+skills/
+.ai/
