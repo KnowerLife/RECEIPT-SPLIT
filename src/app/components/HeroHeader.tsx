@@ -1,0 +1,95 @@
+import { useI18n, type Lang } from '../../shared/lib/i18n';
+
+interface Props {
+  lang: Lang;
+  theme: 'light' | 'dark';
+  canInstall: boolean;
+  onInstall: () => void;
+  onChangeLang: (lang: Lang) => void;
+  onToggleTheme: () => void;
+  onTour: () => void;
+  onSessions: () => void;
+  onReset: () => void;
+}
+
+export function HeroHeader({
+  lang,
+  theme,
+  canInstall,
+  onInstall,
+  onChangeLang,
+  onToggleTheme,
+  onTour,
+  onSessions,
+  onReset,
+}: Props) {
+  const { t } = useI18n();
+  return (
+    <header className="hero">
+      {canInstall ? (
+        <button
+          type="button"
+          className="hero-install"
+          onClick={onInstall}
+          aria-label={t('installApp')}
+          title={t('installApp')}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </button>
+      ) : null}
+      <div className="hero-main">
+        <p className="eyebrow">{t('eyebrow')}</p>
+        <div className="hero-brand">
+          <img src="./icon.svg" alt="" width="52" height="52" className="hero-logo" />
+          <h1>
+            {t('h1a')}
+            <br />
+            {t('h1b')}
+          </h1>
+        </div>
+        <p className="lead">{t('lead')}</p>
+      </div>
+      <div className="hero-actions">
+        <button
+          className="btn ghost sm"
+          type="button"
+          onClick={() => onChangeLang(lang === 'ru' ? 'en' : 'ru')}
+          aria-label="Switch language"
+        >
+          {lang === 'ru' ? 'EN' : 'RU'}
+        </button>
+        <button
+          className="btn ghost sm"
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={lang === 'en' ? 'Toggle theme' : 'Переключить тему'}
+        >
+          {theme === 'dark' ? t('themeLight') : t('themeDark')}
+        </button>
+        <button className="btn ghost sm" type="button" onClick={onTour}>
+          {t('tour')}
+        </button>
+        <button className="btn ghost sm" type="button" onClick={onSessions}>
+          {t('sessions')}
+        </button>
+        <button className="btn ghost sm" type="button" onClick={onReset}>
+          {t('reset')}
+        </button>
+      </div>
+    </header>
+  );
+}

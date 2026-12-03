@@ -1,7 +1,7 @@
 {
   "name": "receipt-split",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -47,5 +47,27 @@
     "vite": "^6.3.5",
     "vite-plugin-pwa": "^1.0.0",
     "vitest": "^3.1.3"
-  }
+  },
+  "description": "Static-first web app for splitting receipts between participants. Import OFD/PDF/QR/CSV/photo, assign items, calculate transfers.",
+  "author": "KnowerLife (https://github.com/KnowerLife)",
+  "license": "MIT",
+  "homepage": "https://receipt-split.ru/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KnowerLife/RECEIPT-SPLIT.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KnowerLife/RECEIPT-SPLIT/issues"
+  },
+  "keywords": [
+    "receipt",
+    "split-bill",
+    "ofd",
+    "pwa",
+    "react",
+    "vite",
+    "typescript",
+    "qr",
+    "ocr"
+  ]
 }

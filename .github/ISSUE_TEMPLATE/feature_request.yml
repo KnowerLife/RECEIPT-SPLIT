@@ -1,0 +1,22 @@
+name: Feature request
+description: Предложить улучшение
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Проблема / сценарий
+      description: Какую задачу хотите решить?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Предложение
+      description: Как это должно работать?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Контекст / примеры

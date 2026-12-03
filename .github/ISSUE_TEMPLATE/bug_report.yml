@@ -1,0 +1,36 @@
+name: Bug report
+description: Сообщить о баге в RECEIPT-SPLIT
+labels: ['bug']
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло?
+      description: Кратко опишите проблему и ожидаемое поведение.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: |
+        1. Открыть ...
+        2. Нажать ...
+        3. Увидеть ...
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL / версия
+      placeholder: https://receipt-split.ru/ или commit/tag
+  - type: input
+    id: env
+    attributes:
+      label: Браузер / устройство / ОС
+      placeholder: Chrome 145, iPhone 15, iOS 18
+  - type: textarea
+    id: extra
+    attributes:
+      label: Скриншоты / консоль / файлы
+      description: Приложите скриншот, ошибку из консоли или пример файла (без персональных данных).
