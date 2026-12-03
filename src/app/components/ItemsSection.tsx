@@ -331,18 +331,14 @@ export function ItemsSection(props: Props) {
                         className="matrix-head matrix-grid"
                         aria-hidden="true"
                         style={{
-                          gridTemplateColumns: `minmax(170px,1.6fr) 92px 64px repeat(${participants.length}, minmax(48px, 72px)) 32px`,
+                          gridTemplateColumns: `minmax(170px,1.6fr) 92px 64px repeat(${participants.length}, minmax(76px, 104px)) 32px`,
                         }}
                       >
                         <div className="small">{t('itemTitle')}</div>
                         <div className="small num">{t('sum')}</div>
                         <div className="small center">{t('shared')}</div>
                         {participants.map((p) => (
-                          <div
-                            key={p.id}
-                            className="small center matrix-person-head"
-                            title={p.name}
-                          >
+                          <div key={p.id} className="small matrix-person-head" title={p.name}>
                             {p.name}
                           </div>
                         ))}
@@ -509,7 +505,7 @@ export function ItemsSection(props: Props) {
                       }
 
                       if (viewMode === 'matrix') {
-                        const cols = `minmax(170px,1.6fr) 92px 64px repeat(${participants.length}, minmax(48px, 72px)) 32px`;
+                        const cols = `minmax(170px,1.6fr) 92px 64px repeat(${participants.length}, minmax(76px, 104px)) 32px`;
                         return (
                           <div
                             key={item.id}

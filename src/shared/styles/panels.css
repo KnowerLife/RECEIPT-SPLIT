@@ -848,10 +848,14 @@
   align-items: start;
 }
 .matrix-person-head {
+  text-align: center;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 72px;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 1.2;
+  max-width: 100%;
 }
 .item-matrix-name .cell-input {
   width: 100%;
