@@ -43,14 +43,18 @@ export function ItemsSection(props: Props) {
     try {
       const v = localStorage.getItem('receiptsplit:itemsView');
       if (v === 'list' || v === 'cards' || v === 'compact' || v === 'matrix') return v;
-    } catch {}
+    } catch {
+      /* ignore */
+    }
     return 'list';
   });
   const changeView = (v: ViewMode) => {
     setViewMode(v);
     try {
       localStorage.setItem('receiptsplit:itemsView', v);
-    } catch {}
+    } catch {
+      /* ignore */
+    }
   };
   const viewLabel: Record<ViewMode, string> = {
     list: t('viewList'),
