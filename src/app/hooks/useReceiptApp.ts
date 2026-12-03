@@ -521,7 +521,7 @@ export function useReceiptApp() {
       vk: `https://vk.com/share.php?url=${encodedUrl}&title=${encodeURIComponent('RECEIPT-SPLIT')}&comment=${encodedText}`,
       tg: `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`,
       wa: `https://wa.me/?text=${encodedBoth}`,
-      max: `https://max.ru/share?text=${encodedBoth}`,
+      max: `https://max.ru/send?text=${encodedBoth}`,
     };
     window.open(links[network], '_blank', 'noopener,noreferrer');
   }
