@@ -51,8 +51,93 @@ export function encodeHashStateLegacy(state: unknown): string {
   return encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(state)))));
 }
 
+function minifyState(state: any) {
+  const participants = Array.isArray(state?.participants) ? state.participants : [];
+  const groups = Array.isArray(state?.receiptGroups) ? state.receiptGroups : [];
+  const items = Array.isArray(state?.items) ? state.items : [];
+  const payments = Array.isArray(state?.payments) ? state.payments : [];
+
+  const pIdx = new Map(participants.map((p: any, i: number) => [p.id, i]));
+  const gIdx = new Map(groups.map((g: any, i: number) => [g.id, i]));
+
+  return {
+    v: 2,
+    p: participants.map((p: any) => [p.name ?? '', p.colorIndex ?? 0]),
+    r: groups.map((g: any) => [g.title ?? '', g.sourceLabel ?? '']),
+    i: items.map((it: any) => [
+      it.name ?? '',
+      Number(it.quantity) || 1,
+      Number(it.priceCents) || 0,
+      it.isShared ? 1 : 0,
+      it.isShared
+        ? []
+        : Array.isArray(it.consumers)
+          ? it.consumers.map((c: string) => pIdx.get(c)).filter((x: any) => x !== undefined)
+          : [],
+      gIdx.get(it.receiptId) ?? 0,
+    ]),
+    y: payments
+      .filter((pm: any) => pm && pm.participantId)
+      .map((pm: any) => [
+        pIdx.get(pm.participantId) ?? -1,
+        Number(pm.amountCents) || 0,
+        gIdx.get(pm.receiptId) ?? 0,
+      ])
+      .filter((pm: any) => pm[0] >= 0 && pm[1] > 0),
+  };
+}
+
+function expandState(min: any) {
+  if (!min || min.v !== 2) return min;
+  const participants = (Array.isArray(min.p) ? min.p : []).map((p: any, i: number) => ({
+    id: `sp${i}`,
+    name: String(p?.[0] ?? ''),
+    colorIndex: Number(p?.[1]) || 0,
+  }));
+  const receiptGroups = (Array.isArray(min.r) ? min.r : []).map((g: any, i: number) => ({
+    id: `sr${i}`,
+    title: String(g?.[0] ?? ''),
+    sourceLabel: String(g?.[1] ?? ''),
+  }));
+  const items = (Array.isArray(min.i) ? min.i : []).map((it: any, i: number) => {
+    const quantity = Number(it?.[1]) || 1;
+    const priceCents = Number(it?.[2]) || 0;
+    const isShared = !!it?.[3];
+    const consumers = isShared
+      ? []
+      : (Array.isArray(it?.[4]) ? it[4] : [])
+          .map((idx: number) => participants[idx]?.id)
+          .filter(Boolean);
+    const rgIdx = Number(it?.[5]) || 0;
+    return {
+      id: `si${i}`,
+      receiptId: receiptGroups[rgIdx]?.id ?? receiptGroups[0]?.id,
+      name: String(it?.[0] ?? ''),
+      quantity,
+      priceCents,
+      totalCents: Math.round(quantity * priceCents),
+      consumers,
+      isShared,
+    };
+  });
+  const payments = (Array.isArray(min.y) ? min.y : [])
+    .map((pm: any, i: number) => {
+      const pIdx = Number(pm?.[0]);
+      return {
+        id: `sy${i}`,
+        participantId: participants[pIdx]?.id ?? '',
+        amountCents: Number(pm?.[1]) || 0,
+        receiptId: receiptGroups[Number(pm?.[2]) || 0]?.id,
+      };
+    })
+    .filter((pm: any) => pm.participantId && pm.amountCents > 0);
+
+  return { participants, items, payments, receiptGroups };
+}
+
 export async function encodeHashState(state: unknown): Promise<string> {
-  const json = JSON.stringify(state);
+  const minified = minifyState(state);
+  const json = JSON.stringify(minified);
   try {
     return 's=' + (await compressString(json));
   } catch {
@@ -75,7 +160,8 @@ export async function decodeHashState(hash: string): Promise<any | null> {
     const raw = hash.replace(/^#/, '');
     if (raw.startsWith('s=')) {
       const json = await decompressString(raw.slice(2));
-      return JSON.parse(json);
+      const parsed = JSON.parse(json);
+      return parsed?.v === 2 ? expandState(parsed) : parsed;
     }
     if (raw.startsWith('state=')) return decodeHashStateSync(hash);
     return null;
