@@ -27,7 +27,7 @@ test('can add participant and manual item', async ({ page }) => {
     .click();
   await expect(page.getByText('Тест', { exact: true })).toBeVisible();
 
-  const itemsSection = page.getByRole('heading', { name: 'Позиции' }).locator('..');
+  const itemsSection = page.locator('section[aria-labelledby="items-title"]');
   await itemsSection.getByLabel('Название позиции').fill('Кофе');
   await itemsSection.getByLabel('Цена за ед.').fill('100');
   await itemsSection.getByRole('button', { name: 'Добавить' }).click();

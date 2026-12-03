@@ -29,7 +29,7 @@ test('keyboard-only can reach add participant and add item', async ({ page }) =>
   await page.keyboard.press('Enter');
   await expect(page.getByText('Клавиатура', { exact: true })).toBeVisible();
 
-  const itemsSection = page.getByRole('heading', { name: 'Позиции' }).locator('..');
+  const itemsSection = page.locator('section[aria-labelledby="items-title"]');
   const itemName = itemsSection.getByLabel('Название позиции');
   await itemName.focus();
   await itemName.fill('Чай');
