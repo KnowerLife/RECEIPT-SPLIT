@@ -124,22 +124,26 @@ npm run preview
 
 ```text
 .
-├── .github/                 # CI/deploy workflows, issue/PR templates
+├── .github/                 # CI/deploy, issue/PR templates
 ├── api/worker/              # Пример Cloudflare Worker proxy (секретные API-ключи)
 ├── public/                  # Статика, иконки, OG, 404, robots/sitemap/CNAME
 ├── src/
-│   ├── app/                 # Состояние приложения и композиция
+│   ├── app/                 # App shell: тонкий App.tsx + композиция
 │   │   ├── components/      # UI секции и модалки
+│   │   ├── hooks/           # Логика/состояние: useReceiptApp, useImportFlow, ...
 │   │   └── lib/             # App-хелперы
 │   ├── adapters/            # Импорт/экспорт/хранилище/API клиенты
 │   ├── domain/              # Чистая модель, деньги (cents), расчёт split
-│   └── shared/              # i18n, стили, общие утилиты
+│   └── shared/
+│       ├── lib/             # i18n (ru/en), утилиты
+│       └── styles/          # CSS-модули (base/panels/receipts/overlays)
 ├── tests/
 │   ├── e2e/                 # Playwright smoke/axe
 │   └── unit/                # Vitest unit/contract/fixtures
 ├── ARCHITECTURE.md
 ├── CHANGELOG.md
-└── CONTRIBUTING.md
+├── CONTRIBUTING.md
+└── SECURITY.md
 ```
 
 ---
