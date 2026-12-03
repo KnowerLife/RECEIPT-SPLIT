@@ -27,7 +27,8 @@ export const translations = {
     importBtn: 'Импортировать чек',
     openPreview: 'Открыть preview',
     importModalTitle: 'Импорт чека',
-    importModalHint: 'Можно добавить несколько чеков подряд. После preview нажмите «Добавить к чеку».',
+    importModalHint:
+      'Можно добавить несколько чеков подряд. После preview нажмите «Добавить к чеку».',
     close: 'Закрыть',
     chooseFiles: 'Выбрать файлы',
     canSelectMultiple: 'Можно выбрать несколько файлов',
@@ -42,7 +43,8 @@ export const translations = {
     replaceAll: 'Заменить всё',
     cancel: 'Отмена',
     positions: 'Позиции',
-    positionsHint: 'Строки — позиции, столбцы — участники. В шапке чека выберите «На всех» или конкретных участников. Длинные названия можно читать и редактировать прямо в ячейке (растяните по высоте).',
+    positionsHint:
+      'Строки — позиции, столбцы — участники. В шапке чека выберите «На всех» или конкретных участников. Длинные названия можно читать и редактировать прямо в ячейке (растяните по высоте).',
     itemName: 'Название позиции',
     qty: 'Кол-во',
     pricePerUnit: 'Цена за ед.',
@@ -70,7 +72,8 @@ export const translations = {
     toWhom: 'Кому:',
     notAssigned: 'не назначено',
     payments: 'Оплаты',
-    paymentsHint: 'Для каждого чека выберите, кто оплатил. Можно нажать на участника — он оплатит весь чек.',
+    paymentsHint:
+      'Для каждого чека выберите, кто оплатил. Можно нажать на участника — он оплатит весь чек.',
     addReceiptFirst: 'Сначала добавьте чек.',
     whoPaidWhole: 'Кто оплатил весь чек:',
     splitPayment: 'Разделить оплату между несколькими',
@@ -109,11 +112,13 @@ export const translations = {
     apiGotByLink: 'Чек получен через API по ссылке OFD.',
     platformaGot: 'Чек получен с Platforma OFD.',
     apiFail: 'Не удалось получить позиции. Проверьте API/proxy.',
-    noPositions: 'Позиции не расшифрованы: нужен настроенный API/proxy (VITE_RECEIPT_API_URL) или импорт HTML чека. Сумма импортирована как плейсхолдер — отредактируйте позиции вручную.',
+    noPositions:
+      'Позиции не расшифрованы: нужен настроенный API/proxy (VITE_RECEIPT_API_URL) или импорт HTML чека. Сумма импортирована как плейсхолдер — отредактируйте позиции вручную.',
     qrError: 'Ошибка QR payload',
     apiError: 'Ошибка API',
     formatPhoto: 'Фото / скрин',
-    formatPhotoDesc: 'JPG, PNG, WebP. OCR распознаёт позиции. Можно загрузить несколько фото одного чека.',
+    formatPhotoDesc:
+      'JPG, PNG, WebP. OCR распознаёт позиции. Можно загрузить несколько фото одного чека.',
     formatQr: 'QR-код',
     formatQrDesc: 'Изображение QR или текст `t=...&s=...&fn=...&i=...&fp=...&n=...`.',
     formatPdf: 'PDF / HTML',
@@ -139,7 +144,8 @@ export const translations = {
     footerRepo: 'Репозиторий',
     footerPrivacy: 'Политика конфиденциальности',
     footerCookies: 'Политика cookie',
-    footerNoStorage: 'Сайт не хранит ваши данные на сервере: расчёты и настройки сохраняются только в вашем браузере (localStorage).',
+    footerNoStorage:
+      'Сайт не хранит ваши данные на сервере: расчёты и настройки сохраняются только в вашем браузере (localStorage).',
     privacyTitle: 'Политика конфиденциальности',
     privacyText: `1. Общие положения
 RECEIPT-SPLIT — статический веб-сервис для разделения чеков. Сервис работает в браузере пользователя и не имеет собственного сервера для хранения пользовательских данных.
@@ -180,15 +186,34 @@ RECEIPT-SPLIT — статический веб-сервис для раздел
     tourDone: 'Готово',
     tourClose: 'Закрыть',
     tourStep1Title: '1. Добавьте участников',
-    tourStep1Text: 'Введите имена людей, которые делят чек. Можно добавить или убрать участника в любой момент.',
+    tourStep1Text:
+      'Введите имена людей, которые делят чек. Можно добавить или убрать участника в любой момент.',
     tourStep2Title: '2. Импортируйте чек',
-    tourStep2Text: 'Загрузите фото, PDF, QR, HTML или CSV чек. После preview проверьте позиции и добавьте их в расчёт.',
+    tourStep2Text:
+      'Загрузите фото, PDF, QR, HTML или CSV чек. После preview проверьте позиции и добавьте их в расчёт.',
     tourStep3Title: '3. Назначьте позиции',
-    tourStep3Text: 'Для каждой позиции выберите, кто её ел/брал, или отметьте как общую. Можно назначить участников на весь чек сразу.',
+    tourStep3Text:
+      'Для каждой позиции выберите, кто её ел/брал, или отметьте как общую. Можно назначить участников на весь чек сразу.',
     tourStep4Title: '4. Укажите оплаты',
-    tourStep4Text: 'Отметьте, кто оплатил каждый чек полностью или разделите оплату между несколькими людьми.',
+    tourStep4Text:
+      'Отметьте, кто оплатил каждый чек полностью или разделите оплату между несколькими людьми.',
     tourStep5Title: '5. Получите итог',
-    tourStep5Text: 'Смотрите баланс, минимальные переводы, статистику, делитесь результатом, скачайте PDF или экспортируйте CSV/JSON.',
+    tourStep5Text:
+      'Смотрите баланс, минимальные переводы, статистику, делитесь результатом, скачайте PDF или экспортируйте CSV/JSON.',
+    sessions: 'Сессии',
+    sessionsTemplates: 'Сессии и шаблоны',
+    savedSessions: 'Сохранённые сессии',
+    saveSession: 'Сохранить сессию',
+    sessionName: 'Название сессии',
+    noSavedSessions: 'Нет сохранённых сессий',
+    current: 'Текущая',
+    participantTemplates: 'Шаблоны участников',
+    templateName: 'Название шаблона',
+    saveParticipantsTemplate: 'Сохранить участников',
+    applyTemplate: 'Применить',
+    noTemplates: 'Нет шаблонов',
+    sessionSaved: 'Сессия сохранена',
+    templateSaved: 'Шаблон сохранён',
   },
   en: {
     appTitle: 'RECEIPT-SPLIT — split bills with friends online',
@@ -214,7 +239,8 @@ RECEIPT-SPLIT — статический веб-сервис для раздел
     importBtn: 'Import receipt',
     openPreview: 'Open preview',
     importModalTitle: 'Import receipt',
-    importModalHint: 'You can add multiple receipts in a row. After preview, click "Add to receipt".',
+    importModalHint:
+      'You can add multiple receipts in a row. After preview, click "Add to receipt".',
     close: 'Close',
     chooseFiles: 'Choose files',
     canSelectMultiple: 'You can select multiple files',
@@ -229,7 +255,8 @@ RECEIPT-SPLIT — статический веб-сервис для раздел
     replaceAll: 'Replace all',
     cancel: 'Cancel',
     positions: 'Items',
-    positionsHint: 'Rows are items, columns are participants. In the receipt header choose "All" or specific participants. Long names are readable and editable in the cell (resize vertically).',
+    positionsHint:
+      'Rows are items, columns are participants. In the receipt header choose "All" or specific participants. Long names are readable and editable in the cell (resize vertically).',
     itemName: 'Item name',
     qty: 'Qty',
     pricePerUnit: 'Unit price',
@@ -257,7 +284,8 @@ RECEIPT-SPLIT — статический веб-сервис для раздел
     toWhom: 'For:',
     notAssigned: 'not assigned',
     payments: 'Payments',
-    paymentsHint: 'For each receipt choose who paid. Click a participant to make them pay the whole receipt.',
+    paymentsHint:
+      'For each receipt choose who paid. Click a participant to make them pay the whole receipt.',
     addReceiptFirst: 'Add a receipt first.',
     whoPaidWhole: 'Who paid the whole receipt:',
     splitPayment: 'Split payment between multiple',
@@ -296,11 +324,13 @@ RECEIPT-SPLIT — статический веб-сервис для раздел
     apiGotByLink: 'Receipt received via API by OFD link.',
     platformaGot: 'Receipt received from Platforma OFD.',
     apiFail: 'Could not get items. Check API/proxy.',
-    noPositions: 'Items not decoded: configure API/proxy (VITE_RECEIPT_API_URL) or import receipt HTML. Total imported as placeholder — edit items manually.',
+    noPositions:
+      'Items not decoded: configure API/proxy (VITE_RECEIPT_API_URL) or import receipt HTML. Total imported as placeholder — edit items manually.',
     qrError: 'QR payload error',
     apiError: 'API error',
     formatPhoto: 'Photo / screenshot',
-    formatPhotoDesc: 'JPG, PNG, WebP. OCR recognizes items. You can upload multiple photos of one receipt.',
+    formatPhotoDesc:
+      'JPG, PNG, WebP. OCR recognizes items. You can upload multiple photos of one receipt.',
     formatQr: 'QR code',
     formatQrDesc: 'QR image or text `t=...&s=...&fn=...&i=...&fp=...&n=...`.',
     formatPdf: 'PDF / HTML',
@@ -326,7 +356,8 @@ RECEIPT-SPLIT — статический веб-сервис для раздел
     footerRepo: 'Repository',
     footerPrivacy: 'Privacy Policy',
     footerCookies: 'Cookie Policy',
-    footerNoStorage: 'This site does not store your data on a server: calculations and settings are saved only in your browser (localStorage).',
+    footerNoStorage:
+      'This site does not store your data on a server: calculations and settings are saved only in your browser (localStorage).',
     privacyTitle: 'Privacy Policy',
     privacyText: `1. General
 RECEIPT-SPLIT is a static web service for splitting receipts. It runs in your browser and has no backend server for storing user data.
@@ -367,15 +398,33 @@ You can remove this data via browser settings ("Clear site data") or the "Reset"
     tourDone: 'Done',
     tourClose: 'Close',
     tourStep1Title: '1. Add participants',
-    tourStep1Text: 'Enter names of people splitting the bill. You can add or remove participants anytime.',
+    tourStep1Text:
+      'Enter names of people splitting the bill. You can add or remove participants anytime.',
     tourStep2Title: '2. Import receipt',
-    tourStep2Text: 'Upload a photo, PDF, QR, HTML, or CSV receipt. Review items in preview and add them to the calculation.',
+    tourStep2Text:
+      'Upload a photo, PDF, QR, HTML, or CSV receipt. Review items in preview and add them to the calculation.',
     tourStep3Title: '3. Assign items',
-    tourStep3Text: 'For each item choose who had it, or mark as shared. You can assign participants to the whole receipt at once.',
+    tourStep3Text:
+      'For each item choose who had it, or mark as shared. You can assign participants to the whole receipt at once.',
     tourStep4Title: '4. Set payments',
     tourStep4Text: 'Mark who paid each receipt in full, or split payment between multiple people.',
     tourStep5Title: '5. Get result',
-    tourStep5Text: 'See balances, minimal transfers, stats, share the result, download a PDF, or export CSV/JSON.',
+    tourStep5Text:
+      'See balances, minimal transfers, stats, share the result, download a PDF, or export CSV/JSON.',
+    sessions: 'Sessions',
+    sessionsTemplates: 'Sessions & templates',
+    savedSessions: 'Saved sessions',
+    saveSession: 'Save session',
+    sessionName: 'Session name',
+    noSavedSessions: 'No saved sessions',
+    current: 'Current',
+    participantTemplates: 'Participant templates',
+    templateName: 'Template name',
+    saveParticipantsTemplate: 'Save participants',
+    applyTemplate: 'Apply',
+    noTemplates: 'No templates',
+    sessionSaved: 'Session saved',
+    templateSaved: 'Template saved',
   },
 } as const;
 
@@ -391,7 +440,9 @@ export const I18nContext = createContext<I18n>({
   t: (k) => translations.ru[k],
 });
 
-export function useI18n() { return useContext(I18nContext); }
+export function useI18n() {
+  return useContext(I18nContext);
+}
 
 export function makeT(lang: Lang) {
   return (key: TKey, vars?: Record<string, string | number>) => {

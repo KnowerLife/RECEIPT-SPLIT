@@ -1,5 +1,12 @@
 import { test, expect } from '@playwright/test';
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('receiptsplit:lang', 'ru');
+    localStorage.setItem('receiptsplit:theme', 'light');
+  });
+});
+
 test('home page renders core sections', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Разделить чек/ })).toBeVisible();
@@ -12,7 +19,11 @@ test('home page renders core sections', async ({ page }) => {
 test('can add participant and manual item', async ({ page }) => {
   await page.goto('/');
   await page.getByLabel('Имя нового участника').fill('Тест');
-  await page.getByRole('heading', { name: 'Участники' }).locator('..').getByRole('button', { name: 'Добавить' }).click();
+  await page
+    .getByRole('heading', { name: 'Участники' })
+    .locator('..')
+    .getByRole('button', { name: 'Добавить' })
+    .click();
   await expect(page.getByText('Тест', { exact: true })).toBeVisible();
 
   const itemsSection = page.getByRole('heading', { name: 'Позиции' }).locator('..');

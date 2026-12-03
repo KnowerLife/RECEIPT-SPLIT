@@ -1,7 +1,16 @@
-import type { Participant, Receipt, SettlementResult, SettlementTransfer, MoneyCents } from '../model/types';
+import type {
+  Participant,
+  Receipt,
+  SettlementResult,
+  SettlementTransfer,
+  MoneyCents,
+} from '../model/types';
 import { splitCents, sumCents, formatRub } from '../money/cents';
 
-export function calculateSettlement(receipt: Receipt, participants: Participant[]): SettlementResult {
+export function calculateSettlement(
+  receipt: Receipt,
+  participants: Participant[],
+): SettlementResult {
   const warnings: string[] = [];
   const unassignedItemIds: string[] = [];
   const consumed = new Map<string, MoneyCents>();
@@ -15,7 +24,8 @@ export function calculateSettlement(receipt: Receipt, participants: Participant[
   const totalCents = sumCents(receipt.items.map((i) => i.totalCents));
 
   for (const item of receipt.items) {
-    const consumerIds = item.isShared || item.consumers.length === 0 ? participants.map((p) => p.id) : item.consumers;
+    const consumerIds =
+      item.isShared || item.consumers.length === 0 ? participants.map((p) => p.id) : item.consumers;
     if (consumerIds.length === 0) {
       unassignedItemIds.push(item.id);
       warnings.push(`Позиция "${item.name}" не назначена никому.`);
@@ -46,7 +56,9 @@ export function calculateSettlement(receipt: Receipt, participants: Participant[
 
   const paidTotal = sumCents(receipt.payments.map((p) => p.amountCents));
   if (receipt.payments.length > 0 && paidTotal !== totalCents) {
-    warnings.push(`Сумма оплат (${formatRub(paidTotal)}) не совпадает с суммой чека (${formatRub(totalCents)}).`);
+    warnings.push(
+      `Сумма оплат (${formatRub(paidTotal)}) не совпадает с суммой чека (${formatRub(totalCents)}).`,
+    );
   }
 
   const balances = participants.map((p) => {
@@ -71,7 +83,9 @@ export function calculateSettlement(receipt: Receipt, participants: Participant[
   };
 }
 
-function minimizeTransfers(balances: Array<{ participantId: string; balanceCents: MoneyCents }>): SettlementTransfer[] {
+function minimizeTransfers(
+  balances: Array<{ participantId: string; balanceCents: MoneyCents }>,
+): SettlementTransfer[] {
   const creditors = balances
     .filter((b) => b.balanceCents > 0)
     .map((b) => ({ id: b.participantId, amount: b.balanceCents }))

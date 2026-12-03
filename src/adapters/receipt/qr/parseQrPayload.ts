@@ -33,22 +33,28 @@ export function buildPlatformaChequeUrl(payload: QrPayload): string | null {
 
 export function receiptFromQrPayload(payload: QrPayload): Receipt {
   const totalCents = payload.s ? rublesToCents(payload.s) : 0;
-  const items = totalCents > 0 ? [{
-    id: createId('item'),
-    name: 'Позиция по QR (уточните)',
-    priceCents: totalCents,
-    quantity: 1,
-    totalCents,
-    vatRate: null,
-    consumers: [],
-    isShared: false,
-  }] : [];
+  const items =
+    totalCents > 0
+      ? [
+          {
+            id: createId('item'),
+            name: 'Позиция по QR (уточните)',
+            priceCents: totalCents,
+            quantity: 1,
+            totalCents,
+            vatRate: null,
+            consumers: [],
+            isShared: false,
+          },
+        ]
+      : [];
   return {
     id: createId('receipt'),
     title: 'Чек по QR',
     currency: 'RUB',
     items,
-    payments: totalCents > 0 ? [{ id: createId('pay'), participantId: '', amountCents: totalCents }] : [],
+    payments:
+      totalCents > 0 ? [{ id: createId('pay'), participantId: '', amountCents: totalCents }] : [],
     meta: {
       source: 'qr',
       fn: payload.fn,

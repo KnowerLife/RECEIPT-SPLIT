@@ -19,7 +19,9 @@ export async function parseReceiptImage(file: File): Promise<Receipt> {
   const receipt = parseReceiptText(text);
   receipt.meta.source = 'manual';
   if (receipt.items.length === 0) {
-    throw new Error('Не удалось распознать позиции на изображении. Попробуйте более чёткое фото или загрузите PDF/HTML.');
+    throw new Error(
+      'Не удалось распознать позиции на изображении. Попробуйте более чёткое фото или загрузите PDF/HTML.',
+    );
   }
   return receipt;
 }

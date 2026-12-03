@@ -9,10 +9,14 @@ export interface ReceiptApiClient {
 
 export class NoopReceiptApiClient implements ReceiptApiClient {
   async getByQr(): Promise<Receipt> {
-    throw new Error('API-провайдер не настроен. Для GitHub Pages используйте локальный импорт или настройте proxy.');
+    throw new Error(
+      'API-провайдер не настроен. Для GitHub Pages используйте локальный импорт или настройте proxy.',
+    );
   }
   async getByUrl(): Promise<Receipt> {
-    throw new Error('API-провайдер не настроен. Для GitHub Pages используйте локальный импорт или настройте proxy.');
+    throw new Error(
+      'API-провайдер не настроен. Для GitHub Pages используйте локальный импорт или настройте proxy.',
+    );
   }
 }
 

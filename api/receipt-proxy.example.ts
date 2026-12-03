@@ -44,11 +44,36 @@ function toKopeks(s?: string): number {
 }
 
 function decodeHtmlEntities(str: string): string {
-  return str.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  return str
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
 }
 
 function mapFfdVatRate(code: number | null | undefined): number | null {
-  switch (code) { case 1: case 3: return 20; case 2: case 4: return 10; case 5: return 0; case 7: case 9: return 5; case 8: case 10: return 7; case 11: case 12: return 22; default: return null; }
+  switch (code) {
+    case 1:
+    case 3:
+      return 20;
+    case 2:
+    case 4:
+      return 10;
+    case 5:
+      return 0;
+    case 7:
+    case 9:
+      return 5;
+    case 8:
+    case 10:
+      return 7;
+    case 11:
+    case 12:
+      return 22;
+    default:
+      return null;
+  }
 }
 
 function mapFfdToReceipt(json: any, sourceUrl: string) {
@@ -56,22 +81,31 @@ function mapFfdToReceipt(json: any, sourceUrl: string) {
   const items = itemsRaw.map((it: any, idx: number) => {
     const quantity = Number(it?.['1023'] ?? 1) || 1;
     const priceCents = Number(it?.['1079'] ?? it?.['1043'] ?? 0) || 0;
-    const totalCents = Number(it?.['1043'] ?? Math.round(priceCents * quantity)) || Math.round(priceCents * quantity);
+    const totalCents =
+      Number(it?.['1043'] ?? Math.round(priceCents * quantity)) ||
+      Math.round(priceCents * quantity);
     return {
       id: `item_${idx}_${Date.now()}`,
       name: String(it?.['1030'] ?? 'Позиция').trim(),
-      priceCents, quantity, totalCents,
+      priceCents,
+      quantity,
+      totalCents,
       vatRate: mapFfdVatRate(it?.['1199']),
-      consumers: [], isShared: false,
+      consumers: [],
+      isShared: false,
     };
   });
-  const totalCents = Number(json?.['1020'] ?? 0) || items.reduce((s: number, i: any) => s + i.totalCents, 0);
+  const totalCents =
+    Number(json?.['1020'] ?? 0) || items.reduce((s: number, i: any) => s + i.totalCents, 0);
   return {
     id: `receipt_${Date.now()}`,
     title: json?.['1048'] ? `Чек ${String(json['1048']).trim()}` : 'Чек OFD.ru',
     currency: 'RUB',
     items,
-    payments: totalCents > 0 ? [{ id: `pay_${Date.now()}`, participantId: '', amountCents: totalCents }] : [],
+    payments:
+      totalCents > 0
+        ? [{ id: `pay_${Date.now()}`, participantId: '', amountCents: totalCents }]
+        : [],
     meta: {
       source: 'api',
       fn: json?.['1041'] ? String(json['1041']) : undefined,
@@ -94,7 +128,9 @@ async function resolveByUrl(url: string): Promise<Response | null> {
     try {
       const json = JSON.parse(decodeHtmlEntities(pre[1]).trim());
       return Response.json(mapFfdToReceipt(json, url));
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
   }
   return null;
 }
@@ -107,19 +143,29 @@ export default {
       'Access-Control-Allow-Origin': allowed === '*' ? '*' : origin === allowed ? allowed : '',
       'Access-Control-Allow-Methods': 'POST,OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
-      'Vary': 'Origin',
+      Vary: 'Origin',
     };
     if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (request.method !== 'POST') return new Response('Method Not Allowed', { status: 405, headers: cors });
-    if (allowed !== '*' && origin !== allowed) return new Response('Forbidden', { status: 403, headers: cors });
+    if (request.method !== 'POST')
+      return new Response('Method Not Allowed', { status: 405, headers: cors });
+    if (allowed !== '*' && origin !== allowed)
+      return new Response('Forbidden', { status: 403, headers: cors });
 
-    const body = await request.json().catch(() => null) as { qr?: string; url?: string } | null;
-    if (!body?.qr && !body?.url) return Response.json({ error: 'qr or url required' }, { status: 400, headers: cors });
+    const body = (await request.json().catch(() => null)) as { qr?: string; url?: string } | null;
+    if (!body?.qr && !body?.url)
+      return Response.json({ error: 'qr or url required' }, { status: 400, headers: cors });
 
     if (body.url) {
       const resolved = await resolveByUrl(body.url);
-      if (resolved) return new Response(resolved.body, { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } });
-      return Response.json({ error: 'Could not extract receipt from URL' }, { status: 422, headers: cors });
+      if (resolved)
+        return new Response(resolved.body, {
+          status: 200,
+          headers: { ...cors, 'Content-Type': 'application/json' },
+        });
+      return Response.json(
+        { error: 'Could not extract receipt from URL' },
+        { status: 422, headers: cors },
+      );
     }
 
     const qr = parseQr(body.qr!);
@@ -140,7 +186,10 @@ export default {
         body: JSON.stringify(ofdReq),
       });
       const data = await upstream.text();
-      return new Response(data, { status: upstream.status, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(data, {
+        status: upstream.status,
+        headers: { ...cors, 'Content-Type': 'application/json' },
+      });
     }
 
     if (env.RECEIPT_API_KEY) {
@@ -150,9 +199,15 @@ export default {
         body: new URLSearchParams({ token: env.RECEIPT_API_KEY, qrraw: body.qr! }),
       });
       const data = await upstream.text();
-      return new Response(data, { status: upstream.status, headers: { ...cors, 'Content-Type': 'application/json' } });
+      return new Response(data, {
+        status: upstream.status,
+        headers: { ...cors, 'Content-Type': 'application/json' },
+      });
     }
 
-    return Response.json({ error: 'No receipt provider configured' }, { status: 501, headers: cors });
+    return Response.json(
+      { error: 'No receipt provider configured' },
+      { status: 501, headers: cors },
+    );
   },
 };

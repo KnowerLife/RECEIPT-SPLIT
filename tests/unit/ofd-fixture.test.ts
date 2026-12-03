@@ -5,7 +5,10 @@ import { parsePlatformaOfdHtml } from '../../src/adapters/receipt/ofd-html/parse
 
 describe('Platforma OFD fixture', () => {
   it('parses saved fixture', () => {
-    const html = readFileSync(resolve(__dirname, '../fixtures/ofd/platforma-ofd-sample.html'), 'utf-8');
+    const html = readFileSync(
+      resolve(__dirname, '../fixtures/ofd/platforma-ofd-sample.html'),
+      'utf-8',
+    );
     const receipt = parsePlatformaOfdHtml(html);
     expect(receipt.items).toHaveLength(5);
     expect(receipt.items[4].name).toContain('Пакет');

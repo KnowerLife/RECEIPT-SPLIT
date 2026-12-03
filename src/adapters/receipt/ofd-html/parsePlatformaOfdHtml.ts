@@ -7,7 +7,10 @@ function text(el: Element | null | undefined): string {
 }
 
 function parseMoney(value: string): number {
-  const m = value.replace(/\s/g, '').replace(',', '.').match(/-?\d+(?:\.\d+)?/);
+  const m = value
+    .replace(/\s/g, '')
+    .replace(',', '.')
+    .match(/-?\d+(?:\.\d+)?/);
   return m ? rublesToCents(m[0]) : 0;
 }
 
@@ -58,7 +61,9 @@ function extractItems(doc: Document): ReceiptItem[] {
     const name = rawName.replace(/^\d+:\s*/, '').trim();
     if (!name) continue;
 
-    const qtyPriceMatch = tableText.match(/(\d+(?:[.,]\d+)?)\s*(?:шт\.|кг|л)?\s*x\s*(\d+(?:[.,]\d+)?)/i);
+    const qtyPriceMatch = tableText.match(
+      /(\d+(?:[.,]\d+)?)\s*(?:шт\.|кг|л)?\s*x\s*(\d+(?:[.,]\d+)?)/i,
+    );
     const quantity = qtyPriceMatch ? parseQty(qtyPriceMatch[1]) : 1;
     const priceCents = qtyPriceMatch ? parseMoney(qtyPriceMatch[2]) : 0;
     const totalMatch = tableText.match(/Общая стоимость позиции[^\d-]*(-?\d[\d\s]*[.,]\d{2})/i);
@@ -88,7 +93,9 @@ export function parsePlatformaOfdHtml(html: string): Receipt {
   const items = extractItems(doc);
   const bodyText = doc.body?.textContent ?? '';
   const totalMatch = bodyText.match(/ИТОГ\s*=?\s*(\d[\d\s]*[.,]\d{2})/i);
-  const totalCents = totalMatch ? parseMoney(totalMatch[1]) : items.reduce((s, i) => s + i.totalCents, 0);
+  const totalCents = totalMatch
+    ? parseMoney(totalMatch[1])
+    : items.reduce((s, i) => s + i.totalCents, 0);
 
   // If no items parsed via table heuristic, try a looser fallback: lines with x price
   const finalItems = items.length > 0 ? items : fallbackItems(bodyText);
@@ -98,13 +105,17 @@ export function parsePlatformaOfdHtml(html: string): Receipt {
     title: meta.merchantName ? `Чек ${meta.merchantName}` : 'Импортированный чек',
     currency: 'RUB',
     items: finalItems,
-    payments: totalCents > 0 ? [{ id: createId('pay'), participantId: '', amountCents: totalCents }] : [],
+    payments:
+      totalCents > 0 ? [{ id: createId('pay'), participantId: '', amountCents: totalCents }] : [],
     meta,
   };
 }
 
 function fallbackItems(bodyText: string): ReceiptItem[] {
-  const lines = bodyText.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  const lines = bodyText
+    .split(/\n+/)
+    .map((l) => l.trim())
+    .filter(Boolean);
   const items: ReceiptItem[] = [];
   for (const line of lines) {
     const m = line.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)/i);

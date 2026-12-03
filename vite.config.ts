@@ -7,12 +7,22 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.png', 'robots.txt', 'sitemap.xml'],
+      includeAssets: [
+        'icon.svg',
+        'favicon-32.png',
+        'apple-touch-icon.png',
+        'icon-192.png',
+        'icon-512.png',
+        'og-image.png',
+        'robots.txt',
+        'sitemap.xml',
+      ],
       manifest: {
         id: './',
         name: 'RECEIPT-SPLIT — разделить чек',
         short_name: 'RECEIPT-SPLIT',
-        description: 'Бесплатный сервис для разделения чека между друзьями: импорт фото, PDF, QR или OFD, расчёт переводов и экспорт.',
+        description:
+          'Бесплатный сервис для разделения чека между друзьями: импорт фото, PDF, QR или OFD, расчёт переводов и экспорт.',
         lang: 'ru',
         dir: 'ltr',
         start_url: './',

@@ -1,4 +1,9 @@
-import type { Participant, ReceiptItem, ReceiptGroup, SettlementResult } from '../../domain/model/types';
+import type {
+  Participant,
+  ReceiptItem,
+  ReceiptGroup,
+  SettlementResult,
+} from '../../domain/model/types';
 import { formatRub } from '../../domain/money/cents';
 
 interface ReportData {
@@ -12,7 +17,11 @@ interface ReportData {
 }
 
 function esc(s: string) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 export function openPrintReport(data: ReportData) {
@@ -20,38 +29,57 @@ export function openPrintReport(data: ReportData) {
   const name = (id: string) => esc(participants.find((p) => p.id === id)?.name ?? id);
   const total = formatRub(settlement.totalCents);
 
-  const balancesRows = settlement.balances.map((b) => {
-    const p = participants.find((x) => x.id === b.participantId);
-    const bal = b.balanceCents >= 0 ? `+${formatRub(b.balanceCents)}` : formatRub(b.balanceCents);
-    const cls = b.balanceCents >= 0 ? 'pos' : 'neg';
-    return `<tr>
+  const balancesRows = settlement.balances
+    .map((b) => {
+      const p = participants.find((x) => x.id === b.participantId);
+      const bal = b.balanceCents >= 0 ? `+${formatRub(b.balanceCents)}` : formatRub(b.balanceCents);
+      const cls = b.balanceCents >= 0 ? 'pos' : 'neg';
+      return `<tr>
       <td>${esc(p?.name ?? b.participantId)}</td>
       <td class="num">${formatRub(b.consumedCents)}</td>
       <td class="num">${formatRub(b.paidCents)}</td>
       <td class="num ${cls}"><strong>${bal}</strong></td>
     </tr>`;
-  }).join('');
+    })
+    .join('');
 
   const transferRows = settlement.transfers.length
-    ? settlement.transfers.map((tr) => `<tr><td>${name(tr.fromParticipantId)} → ${name(tr.toParticipantId)}</td><td class="num"><strong>${formatRub(tr.amountCents)}</strong></td></tr>`).join('')
+    ? settlement.transfers
+        .map(
+          (tr) =>
+            `<tr><td>${name(tr.fromParticipantId)} → ${name(tr.toParticipantId)}</td><td class="num"><strong>${formatRub(tr.amountCents)}</strong></td></tr>`,
+        )
+        .join('')
     : `<tr><td colspan="2" class="muted">${esc(t('noTransfers'))}</td></tr>`;
 
   const avg = participants.length > 0 ? Math.round(settlement.totalCents / participants.length) : 0;
-  const paidPct = settlement.totalCents > 0 ? Math.round((Math.min(paymentsTotal, settlement.totalCents) / settlement.totalCents) * 100) : 0;
+  const paidPct =
+    settlement.totalCents > 0
+      ? Math.round((Math.min(paymentsTotal, settlement.totalCents) / settlement.totalCents) * 100)
+      : 0;
   const expensive = items.length ? [...items].sort((a, b) => b.totalCents - a.totalCents)[0] : null;
   const sharedSorted = [...items].sort((a, b) => {
     const ac = a.isShared ? participants.length : a.consumers.length;
     const bc = b.isShared ? participants.length : b.consumers.length;
     return bc - ac;
   });
-  const mostShared = sharedSorted[0] && ((sharedSorted[0].isShared ? participants.length : sharedSorted[0].consumers.length) > 1) ? sharedSorted[0] : null;
+  const mostShared =
+    sharedSorted[0] &&
+    (sharedSorted[0].isShared ? participants.length : sharedSorted[0].consumers.length) > 1
+      ? sharedSorted[0]
+      : null;
 
-  const peopleRows = participants.map((p) => {
-    const myItems = items.filter((it) => it.isShared || it.consumers.includes(p.id));
-    const names = myItems.slice(0, 5).map((it) => esc(it.name)).join(', ');
-    const more = myItems.length > 5 ? ` ${esc(t('more'))} ${myItems.length - 5}` : '';
-    return `<tr><td><strong>${esc(p.name)}</strong> <span class="muted">(${myItems.length} ${esc(t('posCount'))})</span></td><td>${myItems.length ? names + more : `<span class="muted">${esc(t('noAssigned'))}</span>`}</td></tr>`;
-  }).join('');
+  const peopleRows = participants
+    .map((p) => {
+      const myItems = items.filter((it) => it.isShared || it.consumers.includes(p.id));
+      const names = myItems
+        .slice(0, 5)
+        .map((it) => esc(it.name))
+        .join(', ');
+      const more = myItems.length > 5 ? ` ${esc(t('more'))} ${myItems.length - 5}` : '';
+      return `<tr><td><strong>${esc(p.name)}</strong> <span class="muted">(${myItems.length} ${esc(t('posCount'))})</span></td><td>${myItems.length ? names + more : `<span class="muted">${esc(t('noAssigned'))}</span>`}</td></tr>`;
+    })
+    .join('');
 
   const title = lang === 'en' ? 'RECEIPT-SPLIT — Report' : 'RECEIPT-SPLIT — Итог';
   const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

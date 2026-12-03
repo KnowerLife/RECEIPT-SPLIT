@@ -8,7 +8,5 @@
       "*": "allow"
     }
   },
-  "instructions": [
-    "AGENTS.md"
-  ]
+  "instructions": ["AGENTS.md"]
 }

@@ -23,6 +23,7 @@
 ## ✨ Возможности
 
 ### 📥 Импорт чеков
+
 - **Фото/OCR** — распознавание чека с изображения через `tesseract.js` (rus+eng), поддержка нескольких фото одного чека.
 - **PDF** — извлечение текста и позиций через `pdfjs-dist`.
 - **QR / ссылка ОФД** — парсинг payload `t,s,fn,i,fp,n`, ссылки Platforma OFD / OFD.ru, попытка получить данные через API/публичную страницу.
@@ -32,6 +33,7 @@
 - **Несколько чеков** — импорт по очереди, добавление/замена, фильтр по чеку, переименование чека.
 
 ### 🧮 Расчёт
+
 - Участники с цветовыми метками.
 - Назначение позиции конкретным людям или пометка «Общая».
 - Назначение участников на весь чек сразу.
@@ -42,6 +44,7 @@
 - Предупреждения: расхождение оплаты/итога, неназначенные позиции.
 
 ### 📤 Результат и экспорт
+
 - Понятный итог: кто сколько потратил/заплатил, баланс, кому и сколько перевести.
 - Статистика: средний чек, % оплачено, самая дорогая/общая позиция, «кто и что оформил из чека».
 - **Копировать итог**, **поделиться ссылкой** (состояние в URL hash).
@@ -50,6 +53,7 @@
 - Во все экспорты/текст итога добавлены копирайт и ссылки на разработчика/репозиторий.
 
 ### 📱 UX / PWA
+
 - Адаптивный интерфейс: desktop + отдельная проработка mobile.
 - Светлая/тёмная тема.
 - RU/EN переключение языка.
@@ -62,6 +66,7 @@
 ## 🚀 Быстрый старт
 
 ### Требования
+
 - Node.js 22+
 - npm
 
@@ -87,29 +92,29 @@ npm run preview
 
 ## 📜 Скрипты
 
-| Команда | Описание |
-|---|---|
-| `npm run dev` | Запуск dev-сервера Vite |
-| `npm run build` | TypeScript build + production сборка |
-| `npm run preview` | Предпросмотр production сборки |
-| `npm run test` | Unit/smoke тесты Vitest |
-| `npm run test:watch` | Vitest в watch-режиме |
-| `npm run test:e2e:install` | Установка Chromium для Playwright |
-| `npm run test:e2e` | E2E smoke тесты Playwright |
-| `npm run typecheck` | Проверка TypeScript |
+| Команда                    | Описание                             |
+| -------------------------- | ------------------------------------ |
+| `npm run dev`              | Запуск dev-сервера Vite              |
+| `npm run build`            | TypeScript build + production сборка |
+| `npm run preview`          | Предпросмотр production сборки       |
+| `npm run test`             | Unit/smoke тесты Vitest              |
+| `npm run test:watch`       | Vitest в watch-режиме                |
+| `npm run test:e2e:install` | Установка Chromium для Playwright    |
+| `npm run test:e2e`         | E2E smoke тесты Playwright           |
+| `npm run typecheck`        | Проверка TypeScript                  |
 
 ---
 
 ## 🧩 Стек
 
-| Слой | Технологии |
-|---|---|
-| Frontend | React 19, TypeScript, Vite 6 |
-| Тесты | Vitest, Testing Library, Playwright |
-| PWA | `vite-plugin-pwa`, Workbox |
-| Импорт | `pdfjs-dist`, `jsqr`, `tesseract.js`, DOMParser |
-| Валидация | Zod |
-| Деплой | GitHub Pages, GitHub Actions |
+| Слой      | Технологии                                      |
+| --------- | ----------------------------------------------- |
+| Frontend  | React 19, TypeScript, Vite 6                    |
+| Тесты     | Vitest, Testing Library, Playwright             |
+| PWA       | `vite-plugin-pwa`, Workbox                      |
+| Импорт    | `pdfjs-dist`, `jsqr`, `tesseract.js`, DOMParser |
+| Валидация | Zod                                             |
+| Деплой    | GitHub Pages, GitHub Actions                    |
 
 ---
 
@@ -139,8 +144,8 @@ npm run preview
 
 ## ⚙️ Переменные окружения
 
-| Переменная | Назначение | По умолчанию |
-|---|---|---|
+| Переменная             | Назначение                                                                   | По умолчанию                                   |
+| ---------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------- |
 | `VITE_RECEIPT_API_URL` | URL внешнего API/прокси для получения данных чека (ОФД-провайдеры с ключами) | не задан (используется `NoopReceiptApiClient`) |
 
 > ⚠️ **Важно:** секретные API-ключи нельзя хранить во фронтенде. Используйте серверный proxy/serverless (пример: `api/receipt-proxy.example.ts`).

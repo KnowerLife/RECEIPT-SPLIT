@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { isOfdRuReceiptResponse, mapOfdRuReceiptResponse } from '../../src/adapters/receipt/api/ofdRuMapper';
+import {
+  isOfdRuReceiptResponse,
+  mapOfdRuReceiptResponse,
+} from '../../src/adapters/receipt/api/ofdRuMapper';
 
 describe('OFD.ru QR Cash mapper', () => {
   it('maps receipt response to domain Receipt', () => {
@@ -14,9 +17,7 @@ describe('OFD.ru QR Cash mapper', () => {
           UserInn: '7701234567',
           DateTime: '2019-04-08T10:46:00',
           Amount_Total: 74204,
-          Items: [
-            { Name: 'Товар А', Price: 74204, Quantity: 1, Total: 74204, NDS_Rate: 1 },
-          ],
+          Items: [{ Name: 'Товар А', Price: 74204, Quantity: 1, Total: 74204, NDS_Rate: 1 }],
         },
       },
     };

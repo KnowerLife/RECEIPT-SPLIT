@@ -4,7 +4,11 @@ export function rublesToCents(value: string | number): MoneyCents {
   if (typeof value === 'number') {
     return Math.round(value * 100);
   }
-  const normalized = value.trim().replace(/\s/g, '').replace(',', '.').replace(/[^\d.-]/g, '');
+  const normalized = value
+    .trim()
+    .replace(/\s/g, '')
+    .replace(',', '.')
+    .replace(/[^\d.-]/g, '');
   if (!normalized || normalized === '-' || normalized === '.') return 0;
   const negative = normalized.startsWith('-');
   const abs = negative ? normalized.slice(1) : normalized;

@@ -5,7 +5,11 @@ import { parseQrPayload, receiptFromQrPayload } from '../qr/parseQrPayload';
 
 export function isOfdLink(value: string): boolean {
   const v = value.trim();
-  return /platformaofd\.ru\/web\/noauth\/cheque/i.test(v) || /ofd\.ru\/c\//i.test(v) || /ofd\.ru\/receipt/i.test(v);
+  return (
+    /platformaofd\.ru\/web\/noauth\/cheque/i.test(v) ||
+    /ofd\.ru\/c\//i.test(v) ||
+    /ofd\.ru\/receipt/i.test(v)
+  );
 }
 
 export function isPlatformaOfdUrl(value: string): boolean {
@@ -16,7 +20,9 @@ export function extractPlatformaParams(url: string): Record<string, string> {
   try {
     const u = new URL(url.trim());
     const params: Record<string, string> = {};
-    u.searchParams.forEach((v, k) => { params[k] = v; });
+    u.searchParams.forEach((v, k) => {
+      params[k] = v;
+    });
     return params;
   } catch {
     return {};
@@ -34,13 +40,25 @@ function decodeHtmlEntities(str: string): string {
 
 function mapFfdVatRate(code: number | null | undefined): number | null {
   switch (code) {
-    case 1: case 3: return 20;
-    case 2: case 4: return 10;
-    case 5: return 0;
-    case 7: case 9: return 5;
-    case 8: case 10: return 7;
-    case 11: case 12: return 22;
-    default: return null;
+    case 1:
+    case 3:
+      return 20;
+    case 2:
+    case 4:
+      return 10;
+    case 5:
+      return 0;
+    case 7:
+    case 9:
+      return 5;
+    case 8:
+    case 10:
+      return 7;
+    case 11:
+    case 12:
+      return 22;
+    default:
+      return null;
   }
 }
 
@@ -49,7 +67,9 @@ function mapFfdReceipt(json: any, sourceUrl: string): Receipt | null {
   const items: ReceiptItem[] = itemsRaw.map((it: any) => {
     const quantity = Number(it?.['1023'] ?? 1) || 1;
     const priceCents = Number(it?.['1079'] ?? it?.['1043'] ?? 0) || 0;
-    const totalCents = Number(it?.['1043'] ?? Math.round(priceCents * quantity)) || Math.round(priceCents * quantity);
+    const totalCents =
+      Number(it?.['1043'] ?? Math.round(priceCents * quantity)) ||
+      Math.round(priceCents * quantity);
     return {
       id: createId('item'),
       name: String(it?.['1030'] ?? 'Позиция').trim(),
@@ -68,7 +88,8 @@ function mapFfdReceipt(json: any, sourceUrl: string): Receipt | null {
     title: json?.['1048'] ? `Чек ${String(json['1048']).trim()}` : 'Чек OFD.ru',
     currency: 'RUB',
     items,
-    payments: totalCents > 0 ? [{ id: createId('pay'), participantId: '', amountCents: totalCents }] : [],
+    payments:
+      totalCents > 0 ? [{ id: createId('pay'), participantId: '', amountCents: totalCents }] : [],
     meta: {
       source: 'api',
       fn: json?.['1041'] ? String(json['1041']) : undefined,
@@ -86,12 +107,20 @@ function extractOfdRuFiscalJson(pageHtml: string): any | null {
   const preMatch = pageHtml.match(/<pre[^>]*class="[^"]*fiscal-json[^"]*"[^>]*>([\s\S]*?)<\/pre>/i);
   if (preMatch) {
     const raw = decodeHtmlEntities(preMatch[1]).trim();
-    try { return JSON.parse(raw); } catch { /* ignore */ }
+    try {
+      return JSON.parse(raw);
+    } catch {
+      /* ignore */
+    }
   }
   // sometimes JSON may be in a script var
   const scriptMatch = pageHtml.match(/receipt(?:Json|Data)?\s*[:=]\s*(\{[\s\S]*?\})\s*[;<]/i);
   if (scriptMatch) {
-    try { return JSON.parse(scriptMatch[1]); } catch { /* ignore */ }
+    try {
+      return JSON.parse(scriptMatch[1]);
+    } catch {
+      /* ignore */
+    }
   }
   return null;
 }
@@ -118,7 +147,9 @@ export async function parseOfdLink(url: string): Promise<Receipt> {
   try {
     const res = await fetch(trimmed, { mode: 'cors' });
     if (res.ok) pageHtml = await res.text();
-  } catch { /* CORS/network */ }
+  } catch {
+    /* CORS/network */
+  }
 
   if (pageHtml) {
     // OFD.ru web receipt with embedded fiscal JSON
@@ -157,7 +188,9 @@ export async function parseOfdLink(url: string): Promise<Receipt> {
   const t = params.t;
 
   if (fn || fp || i) {
-    const payload = parseQrPayload(`t=${t ?? ''}&s=${s ?? ''}&fn=${fn ?? ''}&i=${i ?? ''}&fp=${fp ?? ''}&n=1`);
+    const payload = parseQrPayload(
+      `t=${t ?? ''}&s=${s ?? ''}&fn=${fn ?? ''}&i=${i ?? ''}&fp=${fp ?? ''}&n=1`,
+    );
     const receipt = receiptFromQrPayload(payload);
     receipt.meta.qr = trimmed;
     receipt.meta.fn = fn || receipt.meta.fn;
@@ -172,8 +205,12 @@ export async function parseOfdLink(url: string): Promise<Receipt> {
   }
 
   if (/ofd\.ru\/c\//i.test(trimmed)) {
-    throw new Error('Ссылка ofd.ru/c/... не может быть загружена напрямую из браузера (CORS). Откройте ссылку, сохраните страницу как HTML (Ctrl/Cmd+S) или скопируйте полный HTML (Ctrl+U) и вставьте в поле "OFD HTML", либо настройте VITE_RECEIPT_API_URL proxy.');
+    throw new Error(
+      'Ссылка ofd.ru/c/... не может быть загружена напрямую из браузера (CORS). Откройте ссылку, сохраните страницу как HTML (Ctrl/Cmd+S) или скопируйте полный HTML (Ctrl+U) и вставьте в поле "OFD HTML", либо настройте VITE_RECEIPT_API_URL proxy.',
+    );
   }
 
-  throw new Error('Не удалось извлечь данные из ссылки OFD. Попробуйте вставить HTML чека или настроить API proxy.');
+  throw new Error(
+    'Не удалось извлечь данные из ссылки OFD. Попробуйте вставить HTML чека или настроить API proxy.',
+  );
 }

@@ -24,7 +24,17 @@ describe('calculateSettlement', () => {
   it('splits shared item equally with deterministic penny remainder', () => {
     const result = calculateSettlement(
       baseReceipt({
-        items: [{ id: 'i1', name: 'Хлеб', priceCents: 100, quantity: 1, totalCents: 100, isShared: true, consumers: [] }],
+        items: [
+          {
+            id: 'i1',
+            name: 'Хлеб',
+            priceCents: 100,
+            quantity: 1,
+            totalCents: 100,
+            isShared: true,
+            consumers: [],
+          },
+        ],
         payments: [{ id: 'p1', participantId: 'c', amountCents: 100 }],
       }),
       participants,
@@ -41,7 +51,17 @@ describe('calculateSettlement', () => {
   it('handles individual consumers', () => {
     const result = calculateSettlement(
       baseReceipt({
-        items: [{ id: 'i1', name: 'Молоко', priceCents: 6075, quantity: 1, totalCents: 6075, isShared: false, consumers: ['a', 'b'] }],
+        items: [
+          {
+            id: 'i1',
+            name: 'Молоко',
+            priceCents: 6075,
+            quantity: 1,
+            totalCents: 6075,
+            isShared: false,
+            consumers: ['a', 'b'],
+          },
+        ],
         payments: [{ id: 'p1', participantId: 'c', amountCents: 6075 }],
       }),
       participants,
@@ -53,7 +73,19 @@ describe('calculateSettlement', () => {
 
   it('reports unassigned items', () => {
     const result = calculateSettlement(
-      baseReceipt({ items: [{ id: 'i1', name: 'X', priceCents: 100, quantity: 1, totalCents: 100, isShared: false, consumers: [] }] }),
+      baseReceipt({
+        items: [
+          {
+            id: 'i1',
+            name: 'X',
+            priceCents: 100,
+            quantity: 1,
+            totalCents: 100,
+            isShared: false,
+            consumers: [],
+          },
+        ],
+      }),
       participants,
     );
     expect(result.unassignedItemIds).toContain('i1');

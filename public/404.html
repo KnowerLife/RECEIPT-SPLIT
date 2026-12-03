@@ -8,25 +8,137 @@
     <title>404 — Страница не найдена · RECEIPT-SPLIT</title>
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <style>
-      :root { --bg:#efe8dd; --paper:#fffdf8; --ink:#1f1a17; --muted:#6b635b; --border:#d7cdc0; --shadow:0 1px 2px rgba(31,26,23,.05),0 8px 24px rgba(31,26,23,.06); }
-      * { box-sizing: border-box; }
-      body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
-      main { flex:1; display:flex; align-items:center; justify-content:center; padding:24px 16px; }
-      .card { width:min(100%, 560px); background:var(--paper); border:1px dashed var(--border); box-shadow:var(--shadow); padding:28px 24px; text-align:center; }
-      .logo { width:64px; height:64px; margin:0 auto 16px; display:block; }
-      .code { font-size:56px; line-height:1; font-weight:700; letter-spacing:-.04em; margin:0 0 8px; }
-      h1 { font-size:14px; text-transform:uppercase; letter-spacing:.1em; margin:0 0 12px; }
-      p { margin:0 0 20px; color:var(--muted); font-size:14px; line-height:1.6; }
-      .btn { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border:1px solid var(--ink); background:var(--ink); color:#fffdf8; text-decoration:none; font:inherit; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; cursor:pointer; }
-      .btn:hover { opacity:.92; }
-      .site-footer { padding:20px 16px; border-top:1px dashed var(--border); color:var(--muted); font-size:12px; }
-      .site-footer-inner { max-width:920px; margin:0 auto; display:grid; gap:8px; justify-items:center; text-align:center; }
-      .site-footer-brand { font-weight:700; color:var(--ink); }
-      .site-footer-note { max-width:720px; line-height:1.5; }
-      .site-footer-links { display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; }
-      .site-footer-links a { color:var(--ink); text-decoration:none; border-bottom:1px dashed var(--border); font-size:12px; }
-      .site-footer-links a:hover { border-bottom-color:var(--ink); }
-      @media (max-width:720px) { .code { font-size:48px; } .card { padding:24px 16px; } }
+      :root {
+        --bg: #efe8dd;
+        --paper: #fffdf8;
+        --ink: #1f1a17;
+        --muted: #6b635b;
+        --border: #d7cdc0;
+        --shadow: 0 1px 2px rgba(31, 26, 23, 0.05), 0 8px 24px rgba(31, 26, 23, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace;
+      }
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+      }
+      .card {
+        width: min(100%, 560px);
+        background: var(--paper);
+        border: 1px dashed var(--border);
+        box-shadow: var(--shadow);
+        padding: 28px 24px;
+        text-align: center;
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        display: block;
+      }
+      .code {
+        font-size: 56px;
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        margin: 0 0 8px;
+      }
+      h1 {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin: 0 0 12px;
+      }
+      p {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0 16px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: #fffdf8;
+        text-decoration: none;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+      }
+      .btn:hover {
+        opacity: 0.92;
+      }
+      .site-footer {
+        padding: 20px 16px;
+        border-top: 1px dashed var(--border);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .site-footer-inner {
+        max-width: 920px;
+        margin: 0 auto;
+        display: grid;
+        gap: 8px;
+        justify-items: center;
+        text-align: center;
+      }
+      .site-footer-brand {
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .site-footer-note {
+        max-width: 720px;
+        line-height: 1.5;
+      }
+      .site-footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        justify-content: center;
+        align-items: center;
+      }
+      .site-footer-links a {
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px dashed var(--border);
+        font-size: 12px;
+      }
+      .site-footer-links a:hover {
+        border-bottom-color: var(--ink);
+      }
+      @media (max-width: 720px) {
+        .code {
+          font-size: 48px;
+        }
+        .card {
+          padding: 24px 16px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -42,10 +154,20 @@
     <footer class="site-footer">
       <div class="site-footer-inner">
         <div class="site-footer-brand">© 2026 RECEIPT-SPLIT · Все права защищены.</div>
-        <div class="site-footer-note">Сайт не хранит ваши данные на сервере: расчёты и настройки сохраняются только в вашем браузере (localStorage).</div>
+        <div class="site-footer-note">
+          Сайт не хранит ваши данные на сервере: расчёты и настройки сохраняются только в вашем
+          браузере (localStorage).
+        </div>
         <div class="site-footer-links">
-          <a href="https://github.com/KnowerLife" target="_blank" rel="noopener noreferrer">Разработчик</a>
-          <a href="https://github.com/KnowerLife/RECEIPT-SPLIT" target="_blank" rel="noopener noreferrer">Репозиторий</a>
+          <a href="https://github.com/KnowerLife" target="_blank" rel="noopener noreferrer"
+            >Разработчик</a
+          >
+          <a
+            href="https://github.com/KnowerLife/RECEIPT-SPLIT"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Репозиторий</a
+          >
           <a href="./">RECEIPT-SPLIT</a>
         </div>
       </div>

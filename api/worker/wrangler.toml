@@ -1,0 +1,7 @@
+name = "receipt-split-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://receipt-split.ru,http://localhost:5173"
+RATE_LIMIT_PER_MINUTE = "60"

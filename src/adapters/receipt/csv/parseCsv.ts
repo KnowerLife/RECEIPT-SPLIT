@@ -18,8 +18,10 @@ function splitLine(line: string, delimiter: string): string[] {
   for (let i = 0; i < line.length; i++) {
     const ch = line[i];
     if (ch === '"') {
-      if (inQuotes && line[i + 1] === '"') { current += '"'; i++; }
-      else inQuotes = !inQuotes;
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else inQuotes = !inQuotes;
     } else if (ch === delimiter && !inQuotes) {
       result.push(current.trim());
       current = '';
@@ -42,7 +44,10 @@ export function parseCsv(text: string): Receipt {
 
   const delimiter = detectDelimiter(lines[0]);
   let headerIndex = -1;
-  let nameIdx = -1, priceIdx = -1, qtyIdx = -1, totalIdx = -1;
+  let nameIdx = -1,
+    priceIdx = -1,
+    qtyIdx = -1,
+    totalIdx = -1;
   for (let i = 0; i < lines.length; i++) {
     const cols = splitLine(lines[i], delimiter).map(normalizeHeader);
     const ni = cols.findIndex((c) => /название|товар|наименование|name|item/.test(c));
@@ -60,7 +65,10 @@ export function parseCsv(text: string): Receipt {
   const start = headerIndex >= 0 ? headerIndex + 1 : 0;
   if (headerIndex < 0) {
     // assume first col name, second price, third qty
-    nameIdx = 0; priceIdx = 1; qtyIdx = 2; totalIdx = -1;
+    nameIdx = 0;
+    priceIdx = 1;
+    qtyIdx = 2;
+    totalIdx = -1;
   }
 
   const items: ReceiptItem[] = [];
@@ -70,7 +78,10 @@ export function parseCsv(text: string): Receipt {
     if (!name) continue;
     const priceCents = rublesToCents(cols[priceIdx] ?? '0');
     const quantity = qtyIdx >= 0 ? Number((cols[qtyIdx] ?? '1').replace(',', '.')) || 1 : 1;
-    const totalCents = totalIdx >= 0 && cols[totalIdx] ? rublesToCents(cols[totalIdx]) : Math.round(priceCents * quantity);
+    const totalCents =
+      totalIdx >= 0 && cols[totalIdx]
+        ? rublesToCents(cols[totalIdx])
+        : Math.round(priceCents * quantity);
     if (priceCents <= 0 && totalCents <= 0) continue;
     items.push({
       id: createId('item'),
