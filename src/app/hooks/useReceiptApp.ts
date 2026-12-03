@@ -512,29 +512,42 @@ export function useReceiptApp() {
     setTimeout(() => setCopyNotice(''), 1500);
   }
   async function shareToSocial(network: 'vk' | 'tg' | 'wa' | 'max') {
-    const text = settlementToText(participants, settlement, lang);
-    const url = await getShareUrl();
-    const encodedText = encodeURIComponent(text);
-    const encodedUrl = encodeURIComponent(url);
-    const encodedBoth = encodeURIComponent(`${text}\n\n${url}`);
-    if (network === 'max') {
-      const payload = `${text}\n\n${url}`;
-      try {
-        await navigator.clipboard?.writeText(payload);
-        setCopyNotice(t('linkCopied'));
-      } catch {
-        setCopyNotice(t('copyFailed'));
+    // Open window synchronously to avoid mobile popup blockers after async work.
+    const win = window.open('', '_blank');
+    if (win) win.opener = null;
+    try {
+      const text = settlementToText(participants, settlement, lang);
+      const url = await getShareUrl();
+      const encodedText = encodeURIComponent(text);
+      const encodedUrl = encodeURIComponent(url);
+      const encodedBoth = encodeURIComponent(`${text}\n\n${url}`);
+      if (network === 'max') {
+        const payload = `${text}\n\n${url}`;
+        try {
+          await navigator.clipboard?.writeText(payload);
+          setCopyNotice(t('linkCopied'));
+        } catch {
+          setCopyNotice(t('copyFailed'));
+        }
+        setTimeout(() => setCopyNotice(''), 1500);
+        const maxUrl = 'https://max.ru/';
+        if (win) win.location.href = maxUrl;
+        else window.location.assign(maxUrl);
+        return;
       }
+      const links: Record<string, string> = {
+        vk: `https://vk.com/share.php?url=${encodedUrl}&title=${encodeURIComponent('RECEIPT-SPLIT')}&comment=${encodedText}`,
+        tg: `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`,
+        wa: `https://wa.me/?text=${encodedBoth}`,
+      };
+      const target = links[network];
+      if (win) win.location.href = target;
+      else window.location.assign(target);
+    } catch {
+      if (win && !win.closed) win.close();
+      setCopyNotice(t('copyFailed'));
       setTimeout(() => setCopyNotice(''), 1500);
-      window.open('https://max.ru/', '_blank', 'noopener,noreferrer');
-      return;
     }
-    const links: Record<string, string> = {
-      vk: `https://vk.com/share.php?url=${encodedUrl}&title=${encodeURIComponent('RECEIPT-SPLIT')}&comment=${encodedText}`,
-      tg: `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`,
-      wa: `https://wa.me/?text=${encodedBoth}`,
-    };
-    window.open(links[network], '_blank', 'noopener,noreferrer');
   }
   function downloadPdfReport() {
     openPrintReport({ participants, settlement, items, receiptGroups, paymentsTotal, lang, t });
