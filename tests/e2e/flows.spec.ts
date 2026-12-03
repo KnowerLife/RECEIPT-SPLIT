@@ -23,7 +23,7 @@ test('mobile viewport renders without horizontal overflow', async ({ page }) => 
 test('keyboard-only can reach add participant and add item', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Разделить чек/ })).toBeVisible();
-  const nameInput = page.getByLabel('Имя нового участника');
+  const nameInput = page.getByLabel('Имя');
   await nameInput.focus();
   await nameInput.fill('Клавиатура');
   await page.keyboard.press('Enter');
