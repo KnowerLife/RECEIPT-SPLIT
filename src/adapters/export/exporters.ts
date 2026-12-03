@@ -142,7 +142,7 @@ export function settlementToText(
   }
   lines.push('');
   lines.push(`© ${new Date().getFullYear()} RECEIPT-SPLIT`);
-  lines.push('https://github.com/KnowerLife/RECEIPT-SPLIT');
+  lines.push('https://receipt-split.ru/');
   return lines.join('\n');
 }
 
