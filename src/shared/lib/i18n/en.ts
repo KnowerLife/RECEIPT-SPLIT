@@ -213,4 +213,26 @@ You can remove this data via browser settings ("Clear site data") or the "Reset"
   noTemplates: 'No templates',
   sessionSaved: 'Session saved',
   templateSaved: 'Template saved',
+  faq: 'FAQ',
+  faqTitle: 'Questions & answers',
+  faqIntro: 'Quick answers about how RECEIPT-SPLIT works.',
+  faqQ1: 'What is RECEIPT-SPLIT for?',
+  faqA1:
+    'It helps split a shared bill fairly: mark who ordered what, track who paid, and get a clear result showing who owes whom.',
+  faqQ2: 'What receipts can I import?',
+  faqA2:
+    'You can add receipt photos (OCR), PDF, QR codes, OFD links, Platforma OFD HTML, CSV, or enter items manually. Multiple receipts in one session are supported.',
+  faqQ3: 'Where is my data stored?',
+  faqA3:
+    'By default, data is stored locally in your browser (localStorage). It is not sent to a server unless you explicitly use an external API/proxy for receipt recognition.',
+  faqQ4: 'How is the split calculated?',
+  faqA4:
+    'Each item can be assigned to specific people or marked as shared. Money is calculated in integer cents, and the final result shows the minimum number of transfers.',
+  faqQ5: 'Can I use it on mobile?',
+  faqA5:
+    'Yes. The UI is mobile-friendly, supports PWA installation, and offers multiple item views: list, cards, compact, and matrix.',
+  faqQ6: 'Is it free?',
+  faqA6: 'Yes. RECEIPT-SPLIT is a free static-first service with open source code on GitHub.',
+  footerBugReport: 'Report a bug',
+  footerSuggestions: 'Ideas & suggestions',
 } as const;

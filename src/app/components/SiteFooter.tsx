@@ -26,6 +26,21 @@ export function SiteFooter({ canInstall, onInstall, onPolicy }: Props) {
           >
             {t('footerRepo')}
           </a>
+          <a href="#faq">{t('faq')}</a>
+          <a
+            href="https://github.com/KnowerLife/RECEIPT-SPLIT/issues/new?template=bug_report.yml"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t('footerBugReport')}
+          </a>
+          <a
+            href="https://github.com/KnowerLife/RECEIPT-SPLIT/issues/new?template=feature_request.yml"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t('footerSuggestions')}
+          </a>
           <button type="button" className="link-btn" onClick={() => onPolicy('privacy')}>
             {t('footerPrivacy')}
           </button>

@@ -11,6 +11,7 @@ import { ResultsSection } from './components/ResultsSection';
 import { PaymentsSection } from './components/PaymentsSection';
 import { ItemsSection } from './components/ItemsSection';
 import { SetupSection } from './components/SetupSection';
+import { FaqSection } from './components/FaqSection';
 
 export function App() {
   const app = useReceiptApp();
@@ -200,6 +201,7 @@ export function App() {
             onShareSocial={shareToSocial}
           />
           <LoadedReceiptsSection receiptGroups={receiptGroups} items={items} />
+          <FaqSection />
 
           <SiteFooter
             canInstall={!!deferredPrompt}

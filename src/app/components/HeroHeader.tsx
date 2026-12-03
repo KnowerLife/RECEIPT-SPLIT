@@ -61,6 +61,15 @@ export function HeroHeader({
         <button className="btn ghost sm" type="button" onClick={onSessions}>
           {t('sessions')}
         </button>
+        <button
+          className="btn ghost sm"
+          type="button"
+          onClick={() =>
+            document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }
+        >
+          {t('faq')}
+        </button>
         {canInstall ? (
           <button
             className="btn ghost sm hero-install-btn"
