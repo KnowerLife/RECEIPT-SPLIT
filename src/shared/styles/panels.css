@@ -441,15 +441,6 @@
     align-items: stretch;
     margin-top: 0;
   }
-  .hero-install {
-    top: 10px;
-    right: 10px;
-    width: 34px;
-    height: 34px;
-  }
-  .hero:has(.hero-install) .hero-main {
-    padding-right: 40px;
-  }
   .hero-logo {
     width: 40px;
     height: 40px;
@@ -484,8 +475,8 @@
     padding: 0 8px;
     font-size: 11px;
   }
-  .hero-actions .btn:last-child {
-    grid-column: 1 / -1;
+  .hero-actions .hero-install-btn .btn-label {
+    display: none;
   }
   .copy-notice,
   .hero-actions .small {

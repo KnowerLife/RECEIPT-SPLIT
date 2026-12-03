@@ -33,16 +33,10 @@ export function SiteFooter({ canInstall, onInstall, onPolicy }: Props) {
             {t('footerCookies')}
           </button>
           {canInstall ? (
-            <button
-              type="button"
-              className="footer-install"
-              onClick={onInstall}
-              aria-label={t('installApp')}
-              title={t('installApp')}
-            >
+            <button type="button" className="footer-install" onClick={onInstall}>
               <svg
-                width="18"
-                height="18"
+                width="14"
+                height="14"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -55,6 +49,7 @@ export function SiteFooter({ canInstall, onInstall, onPolicy }: Props) {
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
+              {t('installApp')}
             </button>
           ) : null}
         </div>

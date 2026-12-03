@@ -26,31 +26,6 @@ export function HeroHeader({
   const { t } = useI18n();
   return (
     <header className="hero">
-      {canInstall ? (
-        <button
-          type="button"
-          className="hero-install"
-          onClick={onInstall}
-          aria-label={t('installApp')}
-          title={t('installApp')}
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-        </button>
-      ) : null}
       <div className="hero-main">
         <p className="eyebrow">{t('eyebrow')}</p>
         <div className="hero-brand">
@@ -86,6 +61,32 @@ export function HeroHeader({
         <button className="btn ghost sm" type="button" onClick={onSessions}>
           {t('sessions')}
         </button>
+        {canInstall ? (
+          <button
+            className="btn ghost sm hero-install-btn"
+            type="button"
+            onClick={onInstall}
+            aria-label={t('installApp')}
+            title={t('installApp')}
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span className="btn-label">{t('installApp')}</span>
+          </button>
+        ) : null}
         <button className="btn ghost sm" type="button" onClick={onReset}>
           {t('reset')}
         </button>

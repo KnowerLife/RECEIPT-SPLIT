@@ -144,57 +144,28 @@ a {
   margin-top: 8px;
   position: relative;
 }
-.hero-install {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 38px;
-  height: 38px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px dashed var(--border);
-  border-radius: 4px;
-  background: var(--surface);
-  color: var(--text);
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
+.hero-install-btn {
+  gap: 6px;
 }
-.hero-install:hover {
-  background: var(--paper-2);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.hero:has(.hero-install) .hero-main {
-  padding-right: 46px;
+.hero-install-btn svg {
+  flex-shrink: 0;
 }
 .footer-install {
-  position: absolute;
-  top: 20px;
-  right: 0;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 1px dashed var(--border);
-  border-radius: 4px;
-  background: var(--surface);
+  gap: 6px;
   color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  background: none;
+  border: none;
+  border-bottom: 1px dashed var(--border);
+  padding: 0;
   cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
 }
 .footer-install:hover {
-  background: var(--paper-2);
-  border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-strong);
+  border-bottom-color: var(--accent-strong);
 }
 .hero-main {
   min-width: 0;
