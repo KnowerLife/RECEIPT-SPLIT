@@ -1,7 +1,11 @@
+import { useState } from 'react';
 import type { Participant, ReceiptGroup, ReceiptItem } from '../../domain/model/types';
 import { formatRub, rublesToCents, sumCents } from '../../domain/money/cents';
 import { useI18n } from '../../shared/lib/i18n';
 import { toneClass } from '../lib/helpers';
+
+type ViewMode = 'list' | 'cards' | 'compact' | 'matrix';
+const VIEW_MODES: ViewMode[] = ['list', 'cards', 'compact', 'matrix'];
 
 interface Props {
   receiptGroups: ReceiptGroup[];
@@ -35,6 +39,25 @@ interface Props {
 
 export function ItemsSection(props: Props) {
   const { t, lang } = useI18n();
+  const [viewMode, setViewMode] = useState<ViewMode>(() => {
+    try {
+      const v = localStorage.getItem('receiptsplit:itemsView');
+      if (v === 'list' || v === 'cards' || v === 'compact' || v === 'matrix') return v;
+    } catch {}
+    return 'list';
+  });
+  const changeView = (v: ViewMode) => {
+    setViewMode(v);
+    try {
+      localStorage.setItem('receiptsplit:itemsView', v);
+    } catch {}
+  };
+  const viewLabel: Record<ViewMode, string> = {
+    list: t('viewList'),
+    cards: t('viewCards'),
+    compact: t('viewCompact'),
+    matrix: t('viewMatrix'),
+  };
   const {
     receiptGroups,
     items,
@@ -66,8 +89,28 @@ export function ItemsSection(props: Props) {
   } = props;
   return (
     <section className="section full" aria-labelledby="items-title">
-      <h2 id="items-title">{t('positions')}</h2>
-      <p className="hint">{t('positionsHint')}</p>
+      <div className="section-head-row">
+        <div>
+          <h2 id="items-title" style={{ marginBottom: 6 }}>
+            {t('positions')}
+          </h2>
+          <p className="hint">{t('positionsHint')}</p>
+        </div>
+        <div className="view-switcher" role="radiogroup" aria-label={t('viewMode')}>
+          {VIEW_MODES.map((m) => (
+            <button
+              key={m}
+              type="button"
+              className={`btn ghost sm ${viewMode === m ? 'active' : ''}`}
+              aria-pressed={viewMode === m}
+              onClick={() => changeView(m)}
+              title={viewLabel[m]}
+            >
+              {viewLabel[m]}
+            </button>
+          ))}
+        </div>
+      </div>
       <div
         className="row"
         style={{
@@ -273,90 +316,48 @@ export function ItemsSection(props: Props) {
                 </div>
 
                 {!collapsed && (
-                  <div className="receipt-group-items">
-                    <div className="item-row item-row-header" aria-hidden="true">
-                      <div className="item-row-main">
+                  <div className={`receipt-group-items view-${viewMode}`}>
+                    {viewMode === 'list' && (
+                      <div className="item-row item-row-header" aria-hidden="true">
+                        <div className="item-row-main">
+                          <div className="small">{t('itemTitle')}</div>
+                          <div className="small num">{t('qty')}</div>
+                          <div className="small num">{t('price')}</div>
+                          <div className="small num">{t('sum')}</div>
+                          <div className="small center">{t('shared')}</div>
+                          <div></div>
+                        </div>
+                      </div>
+                    )}
+
+                    {viewMode === 'matrix' && (
+                      <div
+                        className="matrix-head matrix-grid"
+                        aria-hidden="true"
+                        style={{
+                          gridTemplateColumns: `minmax(170px,1.6fr) 92px 64px repeat(${participants.length}, minmax(48px, 72px)) 32px`,
+                        }}
+                      >
                         <div className="small">{t('itemTitle')}</div>
-                        <div className="small num">{t('qty')}</div>
-                        <div className="small num">{t('price')}</div>
                         <div className="small num">{t('sum')}</div>
                         <div className="small center">{t('shared')}</div>
+                        {participants.map((p) => (
+                          <div
+                            key={p.id}
+                            className="small center matrix-person-head"
+                            title={p.name}
+                          >
+                            {p.name}
+                          </div>
+                        ))}
                         <div></div>
                       </div>
-                    </div>
-                    {gItems.map((item) => (
-                      <div key={item.id} className="item-row">
-                        <div className="item-row-main">
-                          <div className="item-row-name name-cell">
-                            <textarea
-                              className="cell-input cell-name"
-                              rows={2}
-                              aria-label={`${t('itemTitle')} ${item.name}`}
-                              title={item.name}
-                              value={item.name}
-                              onChange={(e) => onUpdateItem(item.id, { name: e.target.value })}
-                            />
-                          </div>
-                          <div className="item-row-qty">
-                            <input
-                              className="cell-num"
-                              type="number"
-                              min="0.001"
-                              step="0.001"
-                              value={item.quantity}
-                              onChange={(e) =>
-                                onUpdateItem(item.id, {
-                                  quantity: Math.max(0.001, Number(e.target.value) || 1),
-                                })
-                              }
-                              aria-label={`${t('qty')} ${item.name}`}
-                              title={t('qty')}
-                            />
-                          </div>
-                          <div className="item-row-price">
-                            <input
-                              className="cell-num"
-                              type="number"
-                              min="0"
-                              step="0.01"
-                              value={(item.priceCents / 100).toFixed(2)}
-                              onChange={(e) =>
-                                onUpdateItem(item.id, {
-                                  priceCents: rublesToCents(e.target.value),
-                                })
-                              }
-                              aria-label={`${t('price')} ${item.name}`}
-                              title={t('pricePerUnit')}
-                            />
-                          </div>
-                          <div className="item-row-total" title={t('sum')}>
-                            {formatRub(item.totalCents)}
-                          </div>
-                          <div className="item-row-shared center">
-                            <button
-                              type="button"
-                              className={`toggle-btn ${item.isShared ? 'shared on' : ''}`}
-                              onClick={() => onToggleShared(item.id)}
-                              aria-pressed={item.isShared}
-                              aria-label={`${t('shared')}: ${item.name}`}
-                              title={t('sharedPos')}
-                            >
-                              {item.isShared ? '✓' : ''}
-                            </button>
-                          </div>
-                          <div className="item-row-actions">
-                            <button
-                              type="button"
-                              className="row-remove"
-                              aria-label={`${t('delete')} ${item.name}`}
-                              onClick={() => onRemoveItem(item.id)}
-                            >
-                              ×
-                            </button>
-                          </div>
-                        </div>
-                        <div className="item-row-participants">
-                          <span className="label">{t('toWhom')}</span>
+                    )}
+
+                    {gItems.map((item) => {
+                      const unassigned = !item.isShared && item.consumers.length === 0;
+                      const participantChips = (
+                        <>
                           <button
                             type="button"
                             className={`item-chip ${item.isShared ? 'selected shared-selected' : ''}`}
@@ -381,14 +382,283 @@ export function ItemsSection(props: Props) {
                               </button>
                             );
                           })}
-                          {!item.isShared && item.consumers.length === 0 ? (
+                          {unassigned ? (
                             <span className="warning" style={{ margin: 0, fontSize: 12 }}>
                               {t('notAssigned')}
                             </span>
                           ) : null}
+                        </>
+                      );
+
+                      if (viewMode === 'cards') {
+                        return (
+                          <div key={item.id} className="item-card">
+                            <div className="item-card-head">
+                              <input
+                                className="cell-input cell-name"
+                                value={item.name}
+                                onChange={(e) => onUpdateItem(item.id, { name: e.target.value })}
+                                aria-label={`${t('itemTitle')} ${item.name}`}
+                              />
+                              <button
+                                type="button"
+                                className="row-remove"
+                                aria-label={`${t('delete')} ${item.name}`}
+                                onClick={() => onRemoveItem(item.id)}
+                              >
+                                ×
+                              </button>
+                            </div>
+                            <div className="item-card-meta">
+                              <label className="item-card-field">
+                                <span className="small">{t('qty')}</span>
+                                <input
+                                  className="cell-num"
+                                  type="number"
+                                  min="0.001"
+                                  step="0.001"
+                                  value={item.quantity}
+                                  onChange={(e) =>
+                                    onUpdateItem(item.id, {
+                                      quantity: Math.max(0.001, Number(e.target.value) || 1),
+                                    })
+                                  }
+                                  aria-label={`${t('qty')} ${item.name}`}
+                                />
+                              </label>
+                              <label className="item-card-field">
+                                <span className="small">{t('price')}</span>
+                                <input
+                                  className="cell-num"
+                                  type="number"
+                                  min="0"
+                                  step="0.01"
+                                  value={(item.priceCents / 100).toFixed(2)}
+                                  onChange={(e) =>
+                                    onUpdateItem(item.id, {
+                                      priceCents: rublesToCents(e.target.value),
+                                    })
+                                  }
+                                  aria-label={`${t('price')} ${item.name}`}
+                                />
+                              </label>
+                              <div className="item-card-field">
+                                <span className="small">{t('sum')}</span>
+                                <strong className="item-card-sum">
+                                  {formatRub(item.totalCents)}
+                                </strong>
+                              </div>
+                            </div>
+                            <div className="item-row-participants">{participantChips}</div>
+                          </div>
+                        );
+                      }
+
+                      if (viewMode === 'compact') {
+                        return (
+                          <div key={item.id} className="item-compact">
+                            <div className="item-compact-main">
+                              <input
+                                className="cell-input cell-name"
+                                value={item.name}
+                                onChange={(e) => onUpdateItem(item.id, { name: e.target.value })}
+                                aria-label={`${t('itemTitle')} ${item.name}`}
+                              />
+                              <span className="item-compact-sum">{formatRub(item.totalCents)}</span>
+                              <button
+                                type="button"
+                                className="row-remove"
+                                aria-label={`${t('delete')} ${item.name}`}
+                                onClick={() => onRemoveItem(item.id)}
+                              >
+                                ×
+                              </button>
+                            </div>
+                            <div className="item-compact-controls">
+                              <input
+                                className="cell-num"
+                                type="number"
+                                min="0.001"
+                                step="0.001"
+                                value={item.quantity}
+                                onChange={(e) =>
+                                  onUpdateItem(item.id, {
+                                    quantity: Math.max(0.001, Number(e.target.value) || 1),
+                                  })
+                                }
+                                aria-label={`${t('qty')} ${item.name}`}
+                                title={t('qty')}
+                              />
+                              <input
+                                className="cell-num"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                value={(item.priceCents / 100).toFixed(2)}
+                                onChange={(e) =>
+                                  onUpdateItem(item.id, {
+                                    priceCents: rublesToCents(e.target.value),
+                                  })
+                                }
+                                aria-label={`${t('price')} ${item.name}`}
+                                title={t('price')}
+                              />
+                            </div>
+                            <div className="item-row-participants compact-chips">
+                              {participantChips}
+                            </div>
+                          </div>
+                        );
+                      }
+
+                      if (viewMode === 'matrix') {
+                        const cols = `minmax(170px,1.6fr) 92px 64px repeat(${participants.length}, minmax(48px, 72px)) 32px`;
+                        return (
+                          <div
+                            key={item.id}
+                            className="item-matrix-row matrix-grid"
+                            style={{ gridTemplateColumns: cols }}
+                          >
+                            <div className="item-matrix-name">
+                              <input
+                                className="cell-input cell-name"
+                                value={item.name}
+                                onChange={(e) => onUpdateItem(item.id, { name: e.target.value })}
+                                aria-label={`${t('itemTitle')} ${item.name}`}
+                              />
+                              <div className="small">
+                                {item.quantity} × {formatRub(item.priceCents)}
+                                {unassigned ? (
+                                  <span className="warning" style={{ marginLeft: 6 }}>
+                                    {t('notAssigned')}
+                                  </span>
+                                ) : null}
+                              </div>
+                            </div>
+                            <div className="item-matrix-sum">{formatRub(item.totalCents)}</div>
+                            <div className="center">
+                              <button
+                                type="button"
+                                className={`matrix-check ${item.isShared ? 'on shared' : ''}`}
+                                onClick={() => onToggleShared(item.id)}
+                                aria-pressed={item.isShared}
+                                aria-label={`${t('shared')}: ${item.name}`}
+                                title={t('shared')}
+                              >
+                                {item.isShared ? '✓' : ''}
+                              </button>
+                            </div>
+                            {participants.map((p) => {
+                              const on = !item.isShared && item.consumers.includes(p.id);
+                              return (
+                                <div key={p.id} className="center">
+                                  <button
+                                    type="button"
+                                    className={`matrix-check ${on ? `on ${toneClass(p.colorIndex)}` : ''}`}
+                                    onClick={() => onToggleConsumer(item.id, p.id)}
+                                    aria-pressed={on}
+                                    disabled={item.isShared}
+                                    aria-label={`${p.name}: ${item.name}`}
+                                    title={p.name}
+                                  >
+                                    {on ? '✓' : ''}
+                                  </button>
+                                </div>
+                              );
+                            })}
+                            <div className="item-matrix-actions">
+                              <button
+                                type="button"
+                                className="row-remove"
+                                aria-label={`${t('delete')} ${item.name}`}
+                                onClick={() => onRemoveItem(item.id)}
+                              >
+                                ×
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      }
+
+                      // list (default)
+                      return (
+                        <div key={item.id} className="item-row">
+                          <div className="item-row-main">
+                            <div className="item-row-name name-cell">
+                              <textarea
+                                className="cell-input cell-name"
+                                rows={2}
+                                aria-label={`${t('itemTitle')} ${item.name}`}
+                                title={item.name}
+                                value={item.name}
+                                onChange={(e) => onUpdateItem(item.id, { name: e.target.value })}
+                              />
+                            </div>
+                            <div className="item-row-qty">
+                              <input
+                                className="cell-num"
+                                type="number"
+                                min="0.001"
+                                step="0.001"
+                                value={item.quantity}
+                                onChange={(e) =>
+                                  onUpdateItem(item.id, {
+                                    quantity: Math.max(0.001, Number(e.target.value) || 1),
+                                  })
+                                }
+                                aria-label={`${t('qty')} ${item.name}`}
+                                title={t('qty')}
+                              />
+                            </div>
+                            <div className="item-row-price">
+                              <input
+                                className="cell-num"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                value={(item.priceCents / 100).toFixed(2)}
+                                onChange={(e) =>
+                                  onUpdateItem(item.id, {
+                                    priceCents: rublesToCents(e.target.value),
+                                  })
+                                }
+                                aria-label={`${t('price')} ${item.name}`}
+                                title={t('pricePerUnit')}
+                              />
+                            </div>
+                            <div className="item-row-total" title={t('sum')}>
+                              {formatRub(item.totalCents)}
+                            </div>
+                            <div className="item-row-shared center">
+                              <button
+                                type="button"
+                                className={`toggle-btn ${item.isShared ? 'shared on' : ''}`}
+                                onClick={() => onToggleShared(item.id)}
+                                aria-pressed={item.isShared}
+                                aria-label={`${t('shared')}: ${item.name}`}
+                                title={t('sharedPos')}
+                              >
+                                {item.isShared ? '✓' : ''}
+                              </button>
+                            </div>
+                            <div className="item-row-actions">
+                              <button
+                                type="button"
+                                className="row-remove"
+                                aria-label={`${t('delete')} ${item.name}`}
+                                onClick={() => onRemoveItem(item.id)}
+                              >
+                                ×
+                              </button>
+                            </div>
+                          </div>
+                          <div className="item-row-participants">
+                            <span className="label">{t('toWhom')}</span>
+                            {participantChips}
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>

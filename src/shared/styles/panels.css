@@ -504,6 +504,20 @@
     font-size: 12px;
     margin-bottom: 12px;
   }
+  .section-head-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .view-switcher {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .view-switcher .btn {
+    flex: 1 1 auto;
+    min-height: 34px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
 
   .setup-grid {
     grid-template-columns: 1fr;
@@ -690,4 +704,213 @@
   background: var(--tone-7-bg);
   color: var(--tone-7-fg);
   border-color: transparent;
+}
+
+/* View modes */
+.view-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  padding: 12px 0;
+}
+.item-card {
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  padding: 12px;
+  background: var(--surface);
+  display: grid;
+  gap: 10px;
+}
+.item-card-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: start;
+}
+.item-card-head .cell-input {
+  width: 100%;
+}
+.item-card-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.item-card-field {
+  display: grid;
+  gap: 4px;
+}
+.item-card-field .cell-num {
+  width: 100%;
+}
+.item-card-sum {
+  font-size: 14px;
+  align-self: end;
+}
+
+.view-compact .item-compact {
+  border-bottom: 1px dashed var(--border);
+  padding: 8px 0;
+  display: grid;
+  gap: 6px;
+}
+.item-compact-main {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+}
+.item-compact-main .cell-input {
+  width: 100%;
+  min-height: 34px;
+}
+.item-compact-sum {
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.item-compact-controls {
+  display: grid;
+  grid-template-columns: 100px 120px;
+  gap: 8px;
+}
+.compact-chips .item-chip {
+  padding: 2px 8px;
+  font-size: 11px;
+  min-height: 26px;
+}
+
+.view-matrix {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.view-matrix .matrix-grid {
+  display: grid;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  min-width: max-content;
+}
+.view-matrix .matrix-head {
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 6px;
+  align-items: end;
+}
+.view-matrix .center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.view-matrix .item-matrix-row {
+  border-bottom: 1px dashed var(--border);
+  align-items: start;
+}
+.matrix-person-head {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 72px;
+}
+.item-matrix-name .cell-input {
+  width: 100%;
+}
+.item-matrix-sum {
+  font-weight: 700;
+  padding-top: 8px;
+  white-space: nowrap;
+  text-align: right;
+}
+.item-matrix-actions {
+  padding-top: 4px;
+  display: flex;
+  justify-content: flex-end;
+}
+.matrix-check {
+  width: 32px;
+  height: 32px;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+}
+.matrix-check:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.matrix-check.on {
+  background: var(--paper-2);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.matrix-check.on.shared {
+  background: var(--accent);
+  color: var(--surface);
+  border-style: solid;
+}
+.matrix-check.on.tone-0 {
+  background: var(--tone-0-bg);
+  color: var(--tone-0-fg);
+  border-color: transparent;
+}
+.matrix-check.on.tone-1 {
+  background: var(--tone-1-bg);
+  color: var(--tone-1-fg);
+  border-color: transparent;
+}
+.matrix-check.on.tone-2 {
+  background: var(--tone-2-bg);
+  color: var(--tone-2-fg);
+  border-color: transparent;
+}
+.matrix-check.on.tone-3 {
+  background: var(--tone-3-bg);
+  color: var(--tone-3-fg);
+  border-color: transparent;
+}
+.matrix-check.on.tone-4 {
+  background: var(--tone-4-bg);
+  color: var(--tone-4-fg);
+  border-color: transparent;
+}
+.matrix-check.on.tone-5 {
+  background: var(--tone-5-bg);
+  color: var(--tone-5-fg);
+  border-color: transparent;
+}
+.matrix-check.on.tone-6 {
+  background: var(--tone-6-bg);
+  color: var(--tone-6-fg);
+  border-color: transparent;
+}
+.matrix-check.on.tone-7 {
+  background: var(--tone-7-bg);
+  color: var(--tone-7-fg);
+  border-color: transparent;
+}
+.matrix-check:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+@media (max-width: 640px) {
+  .view-cards {
+    grid-template-columns: 1fr;
+  }
+  .item-card-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+  .item-card-meta .item-card-field:last-child {
+    grid-column: 1 / -1;
+  }
+  .item-compact-controls {
+    grid-template-columns: 1fr 1fr;
+  }
 }

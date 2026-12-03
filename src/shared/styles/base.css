@@ -246,6 +246,30 @@ h1 {
   font-size: 13px;
   font-family: var(--font-sans);
 }
+.section-head-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+.section-head-row > :first-child {
+  min-width: 0;
+  flex: 1;
+}
+.section-head-row .hint {
+  margin-bottom: 14px;
+}
+.view-switcher {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+.view-switcher .btn {
+  white-space: nowrap;
+}
 .row {
   display: flex;
   gap: 12px;
@@ -345,6 +369,11 @@ details.compact[open] > summary {
   color: var(--text);
   border-color: #bfc6d6;
   background: var(--surface-soft);
+}
+.btn.ghost.active {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--paper-2);
 }
 .btn.sm {
   padding: 0 12px;
