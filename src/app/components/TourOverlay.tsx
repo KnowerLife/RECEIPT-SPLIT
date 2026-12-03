@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../../shared/lib/i18n';
 import { useDialogA11y } from '../hooks/useDialogA11y';
 
@@ -10,55 +10,74 @@ interface Props {
 export function TourOverlay({ tourStep, setTourStep }: Props) {
   const { t } = useI18n();
   const dialogRef = useDialogA11y(tourStep !== null, () => setTourStep(null));
-  const [, setTick] = useState(0);
 
-  const steps = [
-    {
-      sel: '[aria-labelledby="setup-title"]',
-      title: t('tourStep1Title'),
-      text: t('tourStep1Text'),
-    },
-    { sel: '#import-block', title: t('tourStep2Title'), text: t('tourStep2Text') },
-    {
-      sel: '[aria-labelledby="items-title"]',
-      title: t('tourStep3Title'),
-      text: t('tourStep3Text'),
-    },
-    {
-      sel: '[aria-labelledby="payment-title"]',
-      title: t('tourStep4Title'),
-      text: t('tourStep4Text'),
-    },
-    {
-      sel: '[aria-labelledby="result-title"]',
-      title: t('tourStep5Title'),
-      text: t('tourStep5Text'),
-    },
-    {
-      sel: '[data-tour="header-actions"]',
-      title: t('tourStep6Title'),
-      text: t('tourStep6Text'),
-    },
-    {
-      sel: '[aria-labelledby="result-title"]',
-      title: t('tourStep7Title'),
-      text: t('tourStep7Text'),
-    },
-  ];
+  const steps = useMemo(
+    () => [
+      {
+        sel: '[aria-labelledby="setup-title"]',
+        title: t('tourStep1Title'),
+        text: t('tourStep1Text'),
+      },
+      { sel: '#import-block', title: t('tourStep2Title'), text: t('tourStep2Text') },
+      {
+        sel: '[aria-labelledby="items-title"]',
+        title: t('tourStep3Title'),
+        text: t('tourStep3Text'),
+      },
+      {
+        sel: '[aria-labelledby="payment-title"]',
+        title: t('tourStep4Title'),
+        text: t('tourStep4Text'),
+      },
+      {
+        sel: '[aria-labelledby="result-title"]',
+        title: t('tourStep5Title'),
+        text: t('tourStep5Text'),
+      },
+      {
+        sel: '[data-tour="header-actions"]',
+        title: t('tourStep6Title'),
+        text: t('tourStep6Text'),
+      },
+      {
+        sel: '[aria-labelledby="result-title"]',
+        title: t('tourStep7Title'),
+        text: t('tourStep7Text'),
+      },
+    ],
+    [t],
+  );
 
-  const step = tourStep !== null ? steps[tourStep] : null;
-  const el = step ? (document.querySelector(step.sel) as HTMLElement | null) : null;
+  const idx = tourStep !== null ? Math.min(Math.max(tourStep, 0), steps.length - 1) : null;
+  const step = idx !== null ? steps[idx] : null;
+  const [rect, setRect] = useState<DOMRect | null>(null);
 
   useEffect(() => {
-    if (!el) return;
+    if (idx === null || !step) return;
+    const el = document.querySelector(step.sel) as HTMLElement | null;
+    if (!el) {
+      const id = window.setTimeout(() => setRect(null), 0);
+      return () => window.clearTimeout(id);
+    }
     el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    const id = window.setTimeout(() => setTick((t) => t + 1), 350);
-    return () => window.clearTimeout(id);
-  }, [el, tourStep]);
+    const update = () => setRect(el.getBoundingClientRect());
+    const raf = window.requestAnimationFrame(update);
+    const t1 = window.setTimeout(update, 100);
+    const t2 = window.setTimeout(update, 350);
+    window.addEventListener('resize', update);
+    window.addEventListener('scroll', update, true);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', update, true);
+    };
+  }, [idx, step]);
 
-  if (tourStep === null || !step) return null;
-  const r = el?.getBoundingClientRect();
+  if (idx === null || !step) return null;
   const pad = 8;
+  const r = rect;
   const top = r ? Math.max(0, r.top - pad) : 80;
   const left = r ? Math.max(0, r.left - pad) : 20;
   const width = r
@@ -84,7 +103,7 @@ export function TourOverlay({ tourStep, setTourStep }: Props) {
         style={{ top: cardTop, left: Math.max(12, Math.min(left, window.innerWidth - 340)) }}
       >
         <div className="tour-step">
-          {tourStep + 1} / {steps.length}
+          {idx + 1} / {steps.length}
         </div>
         <div className="tour-title">{step.title}</div>
         <div className="tour-text">{step.text}</div>
@@ -97,11 +116,11 @@ export function TourOverlay({ tourStep, setTourStep }: Props) {
               type="button"
               className="btn ghost sm"
               onClick={() => setTourStep((s) => ((s ?? 0) > 0 ? (s ?? 0) - 1 : 0))}
-              disabled={tourStep === 0}
+              disabled={idx === 0}
             >
               {t('tourBack')}
             </button>
-            {tourStep < steps.length - 1 ? (
+            {idx < steps.length - 1 ? (
               <button
                 type="button"
                 className="btn sm"
