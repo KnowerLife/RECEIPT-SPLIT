@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.1] - 2026-12-03
+
+### Changed
+
+- `src/app` дополнительно модульизирован: `App.tsx` превращён в тонкую композицию, логика вынесена в `hooks/` (`useReceiptApp`, `useImportFlow`, `usePwaInstall`, `useScrollTop`, `useTour`).
+
+### Fixed
+
+- Кнопка установки PWA: убрано смещение шапки/футера, кнопка возвращена в меню шапки (компактно на mobile) и в ряд ссылок футера.
+- Исправлено дублирование секции «Загруженные чеки».
+
+### Docs
+
+- Обновлён README (структура проекта, hooks/modules).
+
 ## [0.2.0] - 2026-12-03
 
 ### Added
