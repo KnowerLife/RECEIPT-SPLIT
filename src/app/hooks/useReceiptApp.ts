@@ -523,6 +523,31 @@ export function useReceiptApp() {
       const encodedBoth = encodeURIComponent(`${text}\n\n${url}`);
       if (network === 'max') {
         const payload = `${text}\n\n${url}`;
+        // Inside MAX mini-app use native bridge share.
+        const webApp = (window as any).WebApp;
+        if (webApp?.shareMaxContent) {
+          try {
+            await webApp.shareMaxContent({ text: payload, link: url });
+            if (win && !win.closed) win.close();
+            return;
+          } catch {
+            // fall through to other strategies
+          }
+        }
+        // Prefer native share sheet (includes MAX on mobile) — closest to "share window".
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'RECEIPT-SPLIT', text, url });
+            if (win && !win.closed) win.close();
+            return;
+          } catch (err: any) {
+            if (err?.name === 'AbortError') {
+              if (win && !win.closed) win.close();
+              return;
+            }
+            // fall through to clipboard + open MAX
+          }
+        }
         try {
           await navigator.clipboard?.writeText(payload);
           setCopyNotice(t('linkCopied'));
@@ -531,7 +556,7 @@ export function useReceiptApp() {
         }
         setTimeout(() => setCopyNotice(''), 1500);
         const maxUrl = 'https://max.ru/';
-        if (win) win.location.href = maxUrl;
+        if (win && !win.closed) win.location.href = maxUrl;
         else window.location.assign(maxUrl);
         return;
       }
@@ -541,7 +566,7 @@ export function useReceiptApp() {
         wa: `https://wa.me/?text=${encodedBoth}`,
       };
       const target = links[network];
-      if (win) win.location.href = target;
+      if (win && !win.closed) win.location.href = target;
       else window.location.assign(target);
     } catch {
       if (win && !win.closed) win.close();
