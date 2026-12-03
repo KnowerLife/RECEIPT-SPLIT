@@ -998,6 +998,21 @@ details.compact[open] > summary {
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface-soft);
+  min-width: 0;
+  max-width: 100%;
+}
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.preview-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 .preview-items {
   margin-top: 10px;
@@ -1014,6 +1029,11 @@ details.compact[open] > summary {
   border-bottom: 1px solid var(--border);
   font-size: 13px;
   font-family: var(--font-sans);
+  min-width: 0;
+}
+.preview-item > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .preview-item strong {
   font-family: var(--font-mono);

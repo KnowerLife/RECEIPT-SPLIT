@@ -195,6 +195,7 @@ export function SetupSection(props: Props) {
                   onChange={(e) => setQrText(e.target.value)}
                   placeholder={t('qrPlaceholder')}
                   aria-label={t('qrLabel')}
+                  style={{ flex: '1 1 180px', minWidth: 0 }}
                 />
                 <button
                   className="btn secondary sm"
@@ -247,13 +248,14 @@ export function SetupSection(props: Props) {
 
             {preview ? (
               <div className="preview-box">
-                <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}>
-                  <div>
+                <div className="preview-head">
+                  <div style={{ minWidth: 0, flex: '1 1 180px' }}>
                     <strong
                       style={{
                         fontSize: 13,
                         textTransform: 'uppercase',
                         letterSpacing: '.06em',
+                        overflowWrap: 'anywhere',
                       }}
                     >
                       {t('preview')}: {preview.sourceLabel}
@@ -267,7 +269,7 @@ export function SetupSection(props: Props) {
                       )}
                     </div>
                   </div>
-                  <div className="row" style={{ gap: 8 }}>
+                  <div className="preview-actions">
                     <button
                       className="btn sm"
                       type="button"

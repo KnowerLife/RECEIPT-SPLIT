@@ -9,11 +9,16 @@
   padding: 16px;
   z-index: 1000;
   backdrop-filter: blur(4px);
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 .modal {
   width: min(780px, 100%);
+  max-width: 100%;
+  min-width: 0;
   max-height: calc(100vh - 32px);
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--surface);
   border: 1px dashed var(--border);
   border-radius: 4px;
@@ -27,11 +32,16 @@
   align-items: flex-start;
   margin-bottom: 12px;
 }
+.modal-head > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
 .modal-head h2 {
   margin: 0;
   font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 .modal-close {
   font-size: 20px;
