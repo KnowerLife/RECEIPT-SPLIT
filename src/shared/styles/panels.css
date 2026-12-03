@@ -52,6 +52,7 @@
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 10px;
   margin: 12px 0;
+  min-width: 0;
 }
 .format-card {
   border: 1px dashed var(--border);
@@ -60,6 +61,8 @@
   background: var(--surface-soft);
   font-family: var(--font-sans);
   font-size: 13px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .format-card strong {
   display: block;

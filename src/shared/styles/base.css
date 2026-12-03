@@ -285,6 +285,8 @@ input[type='text'],
 input[type='number'],
 textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border: 1px dashed var(--border);
   background: var(--surface-raised);
   color: var(--text);

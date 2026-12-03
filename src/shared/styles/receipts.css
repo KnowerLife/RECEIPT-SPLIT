@@ -345,6 +345,14 @@ html[data-theme='dark'] .receipt-paper-inner {
   .modal .transfer-row .row .btn {
     flex: 1 1 auto;
   }
+  .modal .stack .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .modal .stack .row .btn {
+    width: 100%;
+    justify-content: center;
+  }
   .format-grid {
     grid-template-columns: 1fr 1fr;
   }
