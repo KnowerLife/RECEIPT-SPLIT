@@ -517,11 +517,22 @@ export function useReceiptApp() {
     const encodedText = encodeURIComponent(text);
     const encodedUrl = encodeURIComponent(url);
     const encodedBoth = encodeURIComponent(`${text}\n\n${url}`);
+    if (network === 'max') {
+      const payload = `${text}\n\n${url}`;
+      try {
+        await navigator.clipboard?.writeText(payload);
+        setCopyNotice(t('linkCopied'));
+      } catch {
+        setCopyNotice(t('copyFailed'));
+      }
+      setTimeout(() => setCopyNotice(''), 1500);
+      window.open('https://max.ru/', '_blank', 'noopener,noreferrer');
+      return;
+    }
     const links: Record<string, string> = {
       vk: `https://vk.com/share.php?url=${encodedUrl}&title=${encodeURIComponent('RECEIPT-SPLIT')}&comment=${encodedText}`,
       tg: `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`,
       wa: `https://wa.me/?text=${encodedBoth}`,
-      max: `https://web.max.ru/share?text=${encodedBoth}`,
     };
     window.open(links[network], '_blank', 'noopener,noreferrer');
   }
