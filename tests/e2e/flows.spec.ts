@@ -38,7 +38,7 @@ test('keyboard-only can reach add participant and add item', async ({ page }) =>
   await page.keyboard.type('100');
   await page.keyboard.press('Tab'); // add button
   await page.keyboard.press('Enter');
-  await expect(page.getByText('Чай')).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Название Чай' })).toBeVisible();
 });
 
 test('share summary copies and shows notice', async ({ page, context }) => {

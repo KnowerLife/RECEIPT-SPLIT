@@ -31,5 +31,5 @@ test('can add participant and manual item', async ({ page }) => {
   await itemsSection.getByLabel('Название позиции').fill('Кофе');
   await itemsSection.getByLabel('Цена за ед.').fill('100');
   await itemsSection.getByRole('button', { name: 'Добавить' }).click();
-  await expect(page.getByText('Кофе')).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Название Кофе' })).toBeVisible();
 });
