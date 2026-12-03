@@ -6,6 +6,8 @@ const TOUR_STEPS = [
   '[aria-labelledby="items-title"]',
   '[aria-labelledby="payment-title"]',
   '[aria-labelledby="result-title"]',
+  '[data-tour="header-actions"]',
+  '[aria-labelledby="result-title"]',
 ];
 
 export function useTour() {
@@ -14,14 +16,16 @@ export function useTour() {
 
   useEffect(() => {
     if (tourStep === null) return;
-    const el = document.querySelector(TOUR_STEPS[tourStep] || '') as HTMLElement | null;
+    const selector = TOUR_STEPS[tourStep];
+    if (!selector) return;
+    const el = document.querySelector(selector) as HTMLElement | null;
     el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     const update = () => setTourTick((n) => n + 1);
     window.addEventListener('resize', update);
     window.addEventListener('scroll', update, true);
-    const tmr = setTimeout(update, 350);
+    const tmr = window.setTimeout(update, 350);
     return () => {
-      clearTimeout(tmr);
+      window.clearTimeout(tmr);
       window.removeEventListener('resize', update);
       window.removeEventListener('scroll', update, true);
     };
