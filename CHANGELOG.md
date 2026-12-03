@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.4] - 2026-12-03
+
+### Added
+
+- Поддержка **табло Яндекс Браузера**: `yandex-tableau-widget` манифест (`public/tableau.json`) и логотип 300×100 (`public/tableau.png`).
+
+### Changed
+
+- Логотип табло увеличен и сделан заметнее (иконка + `RECEIPT / SPLIT`).
+
 ## [0.4.3] - 2026-12-03
 
 ### Fixed
