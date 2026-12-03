@@ -30,17 +30,28 @@ import { usePwaInstall } from './usePwaInstall';
 import { useScrollTop } from './useScrollTop';
 import { useTour } from './useTour';
 import { useImportFlow } from './useImportFlow';
-import { decodeHashState, encodeHashState, mkParticipant } from '../lib/helpers';
+import {
+  decodeHashState,
+  decodeHashStateSync,
+  encodeHashState,
+  mkParticipant,
+} from '../lib/helpers';
 
 export function useReceiptApp() {
-  const initialHash = typeof window !== 'undefined' ? decodeHashState(window.location.hash) : null;
+  const rawHash = typeof window !== 'undefined' ? window.location.hash.replace(/^#/, '') : '';
+  const initialHashSync =
+    typeof window !== 'undefined' && rawHash.startsWith('state=')
+      ? decodeHashStateSync(window.location.hash)
+      : null;
   const initialStorage = typeof window !== 'undefined' ? loadStorageV2() : null;
   const initialSession =
     initialStorage?.sessions.find((s) => s.id === initialStorage.currentSessionId) ||
     initialStorage?.sessions[0] ||
     null;
   const initial =
-    initialHash ?? initialSession?.state ?? (typeof window !== 'undefined' ? loadState() : null);
+    initialHashSync ??
+    initialSession?.state ??
+    (typeof window !== 'undefined' ? loadState() : null);
 
   const initialGroups: ReceiptGroup[] =
     (initial?.receiptGroups?.length ? initial.receiptGroups : null) ??
@@ -131,6 +142,32 @@ export function useReceiptApp() {
     lang,
     t,
   });
+
+  useEffect(() => {
+    const raw = window.location.hash.replace(/^#/, '');
+    if (!raw.startsWith('s=')) return;
+    let cancelled = false;
+    decodeHashState(window.location.hash).then((state) => {
+      if (cancelled || !state) return;
+      const groups: ReceiptGroup[] =
+        (state.receiptGroups?.length ? state.receiptGroups : null) ??
+        ((state.items?.length
+          ? [{ id: 'rg-default', title: 'Чек 1', sourceLabel: 'Import' }]
+          : []) as ReceiptGroup[]);
+      const its: ReceiptItem[] = (state.items ?? []).map((it: ReceiptItem) => ({
+        ...it,
+        receiptId: it.receiptId ?? groups[0]?.id,
+      }));
+      if (state.participants?.length) setParticipants(state.participants);
+      setItems(its);
+      setPayments((state.payments ?? []).filter((p: Payment) => p.participantId));
+      setReceiptGroups(groups);
+      setActiveReceiptId('all');
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -459,21 +496,24 @@ export function useReceiptApp() {
       .catch(() => setCopyNotice(t('copyFailed')));
     setTimeout(() => setCopyNotice(''), 1500);
   }
-  function getShareUrl() {
+  async function getShareUrl() {
     const state = { participants, items, payments, receiptGroups };
-    return `${location.origin}${location.pathname}#state=${encodeHashState(state)}`;
+    const hash = await encodeHashState(state);
+    return `${location.origin}${location.pathname}#${hash}`;
   }
-  function shareLink() {
-    const url = getShareUrl();
-    navigator.clipboard
-      ?.writeText(url)
-      .then(() => setCopyNotice(t('linkCopied')))
-      .catch(() => setCopyNotice(t('copyFailed')));
+  async function shareLink() {
+    try {
+      const url = await getShareUrl();
+      await navigator.clipboard?.writeText(url);
+      setCopyNotice(t('linkCopied'));
+    } catch {
+      setCopyNotice(t('copyFailed'));
+    }
     setTimeout(() => setCopyNotice(''), 1500);
   }
-  function shareToSocial(network: 'vk' | 'tg' | 'wa' | 'max') {
+  async function shareToSocial(network: 'vk' | 'tg' | 'wa' | 'max') {
     const text = settlementToText(participants, settlement, lang);
-    const url = getShareUrl();
+    const url = await getShareUrl();
     const encodedText = encodeURIComponent(text);
     const encodedUrl = encodeURIComponent(url);
     const encodedBoth = encodeURIComponent(`${text}\n\n${url}`);
