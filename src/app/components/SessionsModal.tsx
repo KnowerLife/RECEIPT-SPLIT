@@ -46,7 +46,7 @@ export function SessionsModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal" style={{ maxWidth: 760 }}>
+      <div className="modal" style={{ maxWidth: 'min(760px, 100%)' }}>
         <div className="modal-head">
           <h2 id="sessions-title">{t('sessionsTemplates')}</h2>
           <button
@@ -78,7 +78,7 @@ export function SessionsModal({
                 onChange={(e) => setNewSessionName(e.target.value)}
                 placeholder={t('sessionName')}
                 aria-label={t('sessionName')}
-                style={{ flex: 1 }}
+                style={{ flex: 1, minWidth: 0 }}
               />
               <button className="btn secondary sm" type="button" onClick={onSaveSession}>
                 {t('saveSession')}
@@ -146,7 +146,7 @@ export function SessionsModal({
                 onChange={(e) => setNewTemplateName(e.target.value)}
                 placeholder={t('templateName')}
                 aria-label={t('templateName')}
-                style={{ flex: 1 }}
+                style={{ flex: 1, minWidth: 0 }}
               />
               <button className="btn secondary sm" type="button" onClick={onSaveTemplate}>
                 {t('saveParticipantsTemplate')}

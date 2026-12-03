@@ -18,7 +18,7 @@ export function PolicyModal({ policyModal, onClose }: Props) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal" style={{ maxWidth: 760 }}>
+      <div className="modal" style={{ maxWidth: 'min(760px, 100%)' }}>
         <div className="modal-head">
           <h2 id="policy-title">
             {policyModal === 'privacy' ? t('privacyTitle') : t('cookiesTitle')}
