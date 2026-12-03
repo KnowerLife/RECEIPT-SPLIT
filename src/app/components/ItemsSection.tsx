@@ -90,12 +90,7 @@ export function ItemsSection(props: Props) {
   return (
     <section className="section full" aria-labelledby="items-title">
       <div className="section-head-row">
-        <div>
-          <h2 id="items-title" style={{ marginBottom: 6 }}>
-            {t('positions')}
-          </h2>
-          <p className="hint">{t('positionsHint')}</p>
-        </div>
+        <h2 id="items-title">{t('positions')}</h2>
         <div className="view-switcher" role="radiogroup" aria-label={t('viewMode')}>
           {VIEW_MODES.map((m) => (
             <button
@@ -111,6 +106,7 @@ export function ItemsSection(props: Props) {
           ))}
         </div>
       </div>
+      <p className="hint">{t('positionsHint')}</p>
       <div
         className="row"
         style={{
@@ -394,8 +390,9 @@ export function ItemsSection(props: Props) {
                         return (
                           <div key={item.id} className="item-card">
                             <div className="item-card-head">
-                              <input
+                              <textarea
                                 className="cell-input cell-name"
+                                rows={2}
                                 value={item.name}
                                 onChange={(e) => onUpdateItem(item.id, { name: e.target.value })}
                                 aria-label={`${t('itemTitle')} ${item.name}`}

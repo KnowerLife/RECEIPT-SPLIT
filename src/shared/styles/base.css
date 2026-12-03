@@ -250,15 +250,15 @@ h1 {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  align-items: flex-start;
-  margin-bottom: 0;
-}
-.section-head-row > :first-child {
-  min-width: 0;
-  flex: 1;
-}
-.section-head-row .hint {
+  align-items: center;
   margin-bottom: 14px;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 8px;
+}
+.section-head-row h2 {
+  margin: 0;
+  border-bottom: none;
+  padding-bottom: 0;
 }
 .view-switcher {
   display: flex;

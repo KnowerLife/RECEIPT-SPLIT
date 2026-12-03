@@ -302,7 +302,13 @@
 }
 .item-row .cell-input,
 .item-row .cell-num,
-.item-row textarea.cell-name {
+.item-row textarea.cell-name,
+.item-card .cell-input,
+.item-card .cell-num,
+.item-compact .cell-input,
+.item-compact .cell-num,
+.item-matrix-row .cell-input,
+.item-matrix-row .cell-num {
   width: 100%;
   border: 1px dashed var(--border);
   background: transparent;
@@ -312,7 +318,10 @@
   color: var(--text);
   line-height: 1.35;
 }
-.item-row .cell-num {
+.item-row .cell-num,
+.item-card .cell-num,
+.item-compact .cell-num,
+.item-matrix-row .cell-num {
   text-align: right;
   font-variant-numeric: tabular-nums;
   font-family: var(--font-mono);
@@ -320,13 +329,25 @@
 }
 .item-row .cell-input:hover,
 .item-row .cell-num:hover,
-.item-row textarea.cell-name:hover {
+.item-row textarea.cell-name:hover,
+.item-card .cell-input:hover,
+.item-card .cell-num:hover,
+.item-compact .cell-input:hover,
+.item-compact .cell-num:hover,
+.item-matrix-row .cell-input:hover,
+.item-matrix-row .cell-num:hover {
   border-color: var(--border);
   background: var(--surface-soft);
 }
 .item-row .cell-input:focus,
 .item-row .cell-num:focus,
-.item-row textarea.cell-name:focus {
+.item-row textarea.cell-name:focus,
+.item-card .cell-input:focus,
+.item-card .cell-num:focus,
+.item-compact .cell-input:focus,
+.item-compact .cell-num:focus,
+.item-matrix-row .cell-input:focus,
+.item-matrix-row .cell-num:focus {
   outline: none;
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
   background: var(--surface-raised);
@@ -334,6 +355,14 @@
 .item-row-name textarea.cell-name {
   min-height: 42px;
   resize: vertical;
+}
+.item-card textarea.cell-name {
+  min-height: 42px;
+  resize: vertical;
+}
+.item-compact .cell-input.cell-name,
+.item-matrix-row .cell-input.cell-name {
+  min-height: 38px;
 }
 .item-row-qty,
 .item-row-price,
@@ -505,16 +534,21 @@
     margin-bottom: 12px;
   }
   .section-head-row {
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: 8px;
+    align-items: center;
+  }
+  .section-head-row h2 {
+    margin: 0;
+    padding-bottom: 0;
+    border-bottom: none;
   }
   .view-switcher {
-    width: 100%;
-    justify-content: flex-start;
+    margin-left: auto;
+    justify-content: flex-end;
   }
   .view-switcher .btn {
-    flex: 1 1 auto;
-    min-height: 34px;
+    min-height: 32px;
     padding: 0 8px;
     font-size: 11px;
   }
@@ -602,7 +636,13 @@
   }
   .item-row .cell-input,
   .item-row .cell-num,
-  .item-row textarea.cell-name {
+  .item-row textarea.cell-name,
+  .item-card .cell-input,
+  .item-card .cell-num,
+  .item-compact .cell-input,
+  .item-compact .cell-num,
+  .item-matrix-row .cell-input,
+  .item-matrix-row .cell-num {
     padding: 6px 6px;
     font-size: 13px;
   }
@@ -743,7 +783,9 @@
   width: 100%;
 }
 .item-card-sum {
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--font-mono);
   align-self: end;
 }
 
@@ -767,6 +809,7 @@
   font-weight: 700;
   white-space: nowrap;
   font-size: 13px;
+  font-family: var(--font-mono);
 }
 .item-compact-controls {
   display: grid;
@@ -818,6 +861,8 @@
   padding-top: 8px;
   white-space: nowrap;
   text-align: right;
+  font-family: var(--font-mono);
+  font-size: 13px;
 }
 .item-matrix-actions {
   padding-top: 4px;
