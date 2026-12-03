@@ -14,15 +14,22 @@ type ReceiptRequest = {
   n?: string;
 };
 
-const json = (data: unknown, status = 200, origin = '*') =>
+const json = (
+  data: unknown,
+  status = 200,
+  origin = '*',
+  extraHeaders: Record<string, string> = {},
+) =>
   new Response(JSON.stringify(data), {
     status,
     headers: {
       'content-type': 'application/json; charset=utf-8',
       'access-control-allow-origin': origin,
-      'access-control-allow-methods': 'POST,OPTIONS',
+      'access-control-allow-methods': 'GET,POST,OPTIONS',
       'access-control-allow-headers': 'content-type,authorization',
+      'cache-control': 'no-store',
       vary: 'Origin',
+      ...extraHeaders,
     },
   });
 
@@ -99,28 +106,77 @@ async function fetchProverkaCheka(body: ReceiptRequest, env: Env): Promise<unkno
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const origin = getOrigin(req, env);
-    if (req.method === 'OPTIONS') return json({ ok: true }, 200, origin);
-    if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405, origin);
+    const url = new URL(req.url);
+    const requestId = req.headers.get('cf-ray') || crypto.randomUUID();
+
+    if (req.method === 'OPTIONS')
+      return json({ ok: true }, 200, origin, { 'x-request-id': requestId });
+
+    if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/health')) {
+      return json(
+        {
+          ok: true,
+          service: 'receipt-split-proxy',
+          providers: {
+            ofdRu: Boolean(env.OFD_RU_API_TOKEN),
+            proverkacheka: Boolean(env.PROVERKACHEKA_TOKEN),
+          },
+        },
+        200,
+        origin,
+        { 'x-request-id': requestId },
+      );
+    }
+
+    if (req.method !== 'POST')
+      return json({ error: 'Method not allowed' }, 405, origin, { 'x-request-id': requestId });
 
     const ip = req.headers.get('cf-connecting-ip') || 'unknown';
-    if (!rateLimit(ip, env)) return json({ error: 'Rate limit exceeded' }, 429, origin);
+    if (!rateLimit(ip, env))
+      return json({ error: 'Rate limit exceeded' }, 429, origin, { 'x-request-id': requestId });
 
     let body: ReceiptRequest;
     try {
       body = await req.json();
     } catch {
-      return json({ error: 'Invalid JSON' }, 400, origin);
+      return json({ error: 'Invalid JSON' }, 400, origin, { 'x-request-id': requestId });
     }
     if (body.qr) body = { ...body, ...parseQr(body.qr) };
     const err = validate(body);
-    if (err) return json({ error: err }, 400, origin);
+    if (err) return json({ error: err }, 400, origin, { 'x-request-id': requestId });
 
+    const started = Date.now();
     try {
-      if (env.OFD_RU_API_TOKEN) return json(await fetchOfdRu(body, env), 200, origin);
-      if (env.PROVERKACHEKA_TOKEN) return json(await fetchProverkaCheka(body, env), 200, origin);
-      return json({ error: 'No provider token configured' }, 501, origin);
+      let data: unknown;
+      if (env.OFD_RU_API_TOKEN) data = await fetchOfdRu(body, env);
+      else if (env.PROVERKACHEKA_TOKEN) data = await fetchProverkaCheka(body, env);
+      else
+        return json({ error: 'No provider token configured' }, 501, origin, {
+          'x-request-id': requestId,
+        });
+      console.log(
+        JSON.stringify({
+          level: 'info',
+          requestId,
+          path: url.pathname,
+          ms: Date.now() - started,
+          ok: true,
+        }),
+      );
+      return json(data, 200, origin, { 'x-request-id': requestId });
     } catch (e) {
-      return json({ error: e instanceof Error ? e.message : 'Upstream error' }, 502, origin);
+      const message = e instanceof Error ? e.message : 'Upstream error';
+      console.error(
+        JSON.stringify({
+          level: 'error',
+          requestId,
+          path: url.pathname,
+          ms: Date.now() - started,
+          ok: false,
+          error: message,
+        }),
+      );
+      return json({ error: message }, 502, origin, { 'x-request-id': requestId });
     }
   },
 };

@@ -325,16 +325,18 @@ CI: lint → typecheck → unit → build → deploy-pages.
 - Импорт: ручной, CSV, OFD HTML, QR payload/image, PDF, OFD links, OCR изображений, несколько файлов/чеков.
 - Экспорт/шаринг: CSV, JSON, print/PDF report, copy/share text, VK/Telegram/WhatsApp/Max, share link hash.
 - PWA/offline, GitHub Pages deploy, SEO/OG/robots/sitemap/404, RU/EN, dark theme, mobile адаптация.
-- Сессии/история: сохранение/загрузка/переименование/удаление сессий, localStorage v2.
+- Сессии/история: сохранение/загрузка/переименование/удаление сессий, localStorage v2, undo/redo внутри сессии (Ctrl/⌘+Z, Shift+Ctrl/⌘+Z).
 - Шаблоны: сохранение и применение шаблонов участников.
-- API/proxy: клиент адаптера, OFD.ru mapper, deployable Cloudflare Worker proxy (`api/worker`), env-gated real-provider integration test.
+- API/proxy: клиент адаптера, OFD.ru mapper, deployable Cloudflare Worker proxy (`api/worker`) с `/health`, `x-request-id` и структурными логами; env-gated real-provider integration test.
+- A11y: skip link, focus-visible, focus trap/Escape для модалок, aria-live/status, улучшенный контраст faint-текста, axe-core e2e smoke.
+- Контрактные/битые фикстуры: CSV/OFD HTML/QR/OFD.ru/PDF text/image-source контрактные проверки, broken CSV/HTML/JSON/QR cases.
+- Валидация границ: Zod-схемы для storage/share-state normalization (`src/domain/model/schemas.ts`).
 
 ### Дальнейшие улучшения
 
-- Реальный прод-деплой proxy с секретами и мониторингом.
-- История изменений внутри сессии/undo-redo.
-- Более глубокий a11y аудит (screen reader, WCAG AA контраст в обеих темах).
-- Расширенные контрактные тесты на все новые адаптеры и битые фикстуры.
+- Реальный прод-деплой proxy с секретами и внешним uptime/alerting мониторингом (код и `/health` готовы; требуется инфраструктурный деплой).
+- Полный ручной a11y-аудит со screen reader и формальная проверка WCAG AA контраста во всех состояниях обеих тем.
+- Интеграционные/контрактные тесты с реальным OCR/PDF runtime (tesseract/pdfjs) и расширенная матрица битых бинарных фикстур.
 
 ## 14. Решения, которые важно зафиксировать сразу
 

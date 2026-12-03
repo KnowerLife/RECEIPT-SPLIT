@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   Participant,
   Payment,
@@ -36,6 +36,11 @@ import {
   encodeHashState,
   mkParticipant,
 } from '../lib/helpers';
+
+function cloneSnapshot<T>(s: T): T {
+  if (typeof structuredClone === 'function') return structuredClone(s);
+  return JSON.parse(JSON.stringify(s)) as T;
+}
 
 export function useReceiptApp() {
   const rawHash = typeof window !== 'undefined' ? window.location.hash.replace(/^#/, '') : '';
@@ -87,6 +92,10 @@ export function useReceiptApp() {
   );
   const [receiptGroups, setReceiptGroups] = useState<ReceiptGroup[]>(initialGroups);
   const [activeReceiptId, setActiveReceiptId] = useState<string>('all');
+  const resolvedActiveReceiptId =
+    activeReceiptId !== 'all' && !receiptGroups.some((g) => g.id === activeReceiptId)
+      ? 'all'
+      : activeReceiptId;
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const [editingGroupId, setEditingGroupId] = useState<string | null>(null);
   const [editingGroupTitle, setEditingGroupTitle] = useState('');
@@ -116,6 +125,76 @@ export function useReceiptApp() {
   const [itemQty, setItemQty] = useState('1');
   const [copyNotice, setCopyNotice] = useState('');
 
+  type Snapshot = {
+    participants: Participant[];
+    items: ReceiptItem[];
+    payments: Payment[];
+    receiptGroups: ReceiptGroup[];
+  };
+  const MAX_HISTORY = 100;
+  const HISTORY_CONTINUOUS_MS = 800;
+  const historyPastRef = useRef<Snapshot[]>([]);
+  const historyFutureRef = useRef<Snapshot[]>([]);
+  const lastHistoryPushAtRef = useRef(0);
+  const snapshotRef = useRef<Snapshot>({ participants, items, payments, receiptGroups });
+  const [canUndo, setCanUndo] = useState(false);
+  const [canRedo, setCanRedo] = useState(false);
+
+  useEffect(() => {
+    snapshotRef.current = { participants, items, payments, receiptGroups };
+  });
+  function currentSnapshot(): Snapshot {
+    return { participants, items, payments, receiptGroups };
+  }
+
+  const syncHistoryFlags = useCallback(() => {
+    setCanUndo(historyPastRef.current.length > 0);
+    setCanRedo(historyFutureRef.current.length > 0);
+  }, []);
+  function pushHistory(opts?: { continuous?: boolean }) {
+    const now = Date.now();
+    if (opts?.continuous && now - lastHistoryPushAtRef.current < HISTORY_CONTINUOUS_MS) {
+      historyFutureRef.current = [];
+      syncHistoryFlags();
+      return;
+    }
+    historyPastRef.current.push(cloneSnapshot(currentSnapshot()));
+    if (historyPastRef.current.length > MAX_HISTORY) historyPastRef.current.shift();
+    historyFutureRef.current = [];
+    lastHistoryPushAtRef.current = now;
+    syncHistoryFlags();
+  }
+  const clearHistory = useCallback(() => {
+    historyPastRef.current = [];
+    historyFutureRef.current = [];
+    syncHistoryFlags();
+  }, [syncHistoryFlags]);
+  const restoreSnapshot = useCallback(
+    (s: Snapshot) => {
+      setParticipants(s.participants);
+      setItems(s.items);
+      setPayments(s.payments);
+      setReceiptGroups(s.receiptGroups);
+    },
+    [setParticipants, setItems, setPayments, setReceiptGroups],
+  );
+
+  const undo = useCallback(() => {
+    const prev = historyPastRef.current.pop();
+    if (!prev) return;
+    historyFutureRef.current.push(cloneSnapshot(snapshotRef.current));
+    restoreSnapshot(prev);
+    syncHistoryFlags();
+  }, [restoreSnapshot, syncHistoryFlags]);
+
+  const redo = useCallback(() => {
+    const next = historyFutureRef.current.pop();
+    if (!next) return;
+    historyPastRef.current.push(cloneSnapshot(snapshotRef.current));
+    restoreSnapshot(next);
+    syncHistoryFlags();
+  }, [restoreSnapshot, syncHistoryFlags]);
+
   const {
     importModalOpen,
     setImportModalOpen,
@@ -141,6 +220,7 @@ export function useReceiptApp() {
     setActiveReceiptId,
     lang,
     t,
+    pushHistory,
   });
 
   useEffect(() => {
@@ -158,6 +238,7 @@ export function useReceiptApp() {
         ...it,
         receiptId: it.receiptId ?? groups[0]?.id,
       }));
+      clearHistory();
       if (state.participants?.length) setParticipants(state.participants);
       setItems(its);
       setPayments((state.payments ?? []).filter((p: Payment) => p.participantId));
@@ -167,7 +248,7 @@ export function useReceiptApp() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [clearHistory]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -291,6 +372,7 @@ export function useReceiptApp() {
   }, [receipt, participants, items, payments, receiptGroups, lang]);
 
   function changeLang(next: Lang) {
+    pushHistory();
     setLang(next);
     setParticipants((prev) =>
       prev.map((p) => {
@@ -316,10 +398,12 @@ export function useReceiptApp() {
     const name = newParticipant.trim();
     if (!name) return;
     if (participants.some((p) => p.name.toLowerCase() === name.toLowerCase())) return;
+    pushHistory();
     setParticipants((prev) => [...prev, mkParticipant(name, prev.length)]);
     setNewParticipant('');
   }
   function removeParticipant(id: string) {
+    pushHistory();
     setParticipants((prev) => prev.filter((p) => p.id !== id));
     setItems((prev) =>
       prev.map((it) => ({ ...it, consumers: it.consumers.filter((c) => c !== id) })),
@@ -328,7 +412,7 @@ export function useReceiptApp() {
   }
 
   function ensureManualGroup(): string {
-    const active = activeReceiptId !== 'all' ? activeReceiptId : null;
+    const active = resolvedActiveReceiptId !== 'all' ? resolvedActiveReceiptId : null;
     if (active && receiptGroups.some((g) => g.id === active)) return active;
     const existing = receiptGroups.find(
       (g) => g.sourceLabel === 'Ручной ввод' || g.sourceLabel === 'Manual',
@@ -348,6 +432,7 @@ export function useReceiptApp() {
     const priceCents = rublesToCents(itemPrice);
     const quantity = Math.max(0.001, Number(itemQty.replace(',', '.')) || 1);
     if (!name || priceCents <= 0) return;
+    pushHistory();
     const totalCents = Math.round(priceCents * quantity);
     const receiptId = ensureManualGroup();
     setItems((prev) => [
@@ -368,9 +453,11 @@ export function useReceiptApp() {
     setItemQty('1');
   }
   function removeItem(id: string) {
+    pushHistory();
     setItems((prev) => prev.filter((i) => i.id !== id));
   }
   function updateItem(id: string, patch: Partial<ReceiptItem>) {
+    pushHistory({ continuous: true });
     setItems((prev) =>
       prev.map((it) => {
         if (it.id !== id) return it;
@@ -383,6 +470,7 @@ export function useReceiptApp() {
     );
   }
   function toggleConsumer(itemId: string, participantId: string) {
+    pushHistory();
     setItems((prev) =>
       prev.map((it) =>
         it.id !== itemId
@@ -398,6 +486,7 @@ export function useReceiptApp() {
     );
   }
   function toggleShared(itemId: string) {
+    pushHistory();
     setItems((prev) =>
       prev.map((it) =>
         it.id !== itemId
@@ -408,6 +497,7 @@ export function useReceiptApp() {
   }
 
   function splitReceiptAll(receiptId: string) {
+    pushHistory();
     setItems((prev) =>
       prev.map((it) =>
         it.receiptId === receiptId ? { ...it, isShared: true, consumers: [] } : it,
@@ -416,10 +506,11 @@ export function useReceiptApp() {
   }
 
   function removeReceiptGroup(receiptId: string) {
+    pushHistory();
     setItems((prev) => prev.filter((it) => it.receiptId !== receiptId));
     setPayments((prev) => prev.filter((p) => p.receiptId !== receiptId));
     setReceiptGroups((prev) => prev.filter((g) => g.id !== receiptId));
-    if (activeReceiptId === receiptId) setActiveReceiptId('all');
+    if (resolvedActiveReceiptId === receiptId) setActiveReceiptId('all');
   }
 
   function startEditGroupTitle(group: ReceiptGroup) {
@@ -428,8 +519,10 @@ export function useReceiptApp() {
   }
   function saveGroupTitle(groupId: string) {
     const title = editingGroupTitle.trim();
-    if (title)
+    if (title) {
+      pushHistory();
       setReceiptGroups((prev) => prev.map((g) => (g.id === groupId ? { ...g, title } : g)));
+    }
     setEditingGroupId(null);
   }
 
@@ -438,6 +531,7 @@ export function useReceiptApp() {
   }
 
   function toggleReceiptParticipant(receiptId: string, participantId: string) {
+    pushHistory();
     setItems((prev) => {
       const rItems = prev.filter((it) => it.receiptId === receiptId);
       const allHave =
@@ -467,6 +561,7 @@ export function useReceiptApp() {
   }
 
   function setReceiptSinglePayer(receiptId: string, participantId: string) {
+    pushHistory();
     const amount = getReceiptTotal(receiptId);
     setPayments((prev) => {
       const next = prev.filter((p) => p.receiptId !== receiptId);
@@ -477,6 +572,7 @@ export function useReceiptApp() {
   }
 
   function upsertReceiptPayment(receiptId: string, participantId: string, amountCents: number) {
+    pushHistory({ continuous: true });
     setPayments((prev) => {
       const next = prev.filter(
         (p) =>
@@ -583,6 +679,7 @@ export function useReceiptApp() {
     payments: Payment[];
     receiptGroups?: ReceiptGroup[];
   }) {
+    clearHistory();
     setParticipants(
       state.participants?.length
         ? state.participants
@@ -634,6 +731,7 @@ export function useReceiptApp() {
   }
 
   function handleApplyTemplate(tpl: ParticipantTemplate) {
+    pushHistory();
     const mapped = tpl.participants.map((p, i) => mkParticipant(p.name, p.colorIndex ?? i));
     setParticipants(mapped);
     // Remap consumers/payments? Simple: clear assignments that no longer exist.
@@ -651,6 +749,7 @@ export function useReceiptApp() {
 
   function resetAll() {
     if (!confirm(t('resetConfirm'))) return;
+    clearHistory();
     setParticipants([mkParticipant(t('name') + ' 1', 0), mkParticipant(t('name') + ' 2', 1)]);
     setItems([]);
     setPayments([]);
@@ -663,6 +762,22 @@ export function useReceiptApp() {
     history.replaceState(null, '', location.pathname);
   }
 
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable)
+        return;
+      const mod = e.metaKey || e.ctrlKey;
+      if (!mod || e.key.toLowerCase() !== 'z') return;
+      e.preventDefault();
+      if (e.shiftKey) redo();
+      else undo();
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [undo, redo]);
+
   return {
     lang,
     t,
@@ -673,7 +788,7 @@ export function useReceiptApp() {
     items,
     payments,
     receiptGroups,
-    activeReceiptId,
+    activeReceiptId: resolvedActiveReceiptId,
     setActiveReceiptId,
     collapsedGroups,
     importModalOpen,
@@ -695,6 +810,10 @@ export function useReceiptApp() {
     newTemplateName,
     setNewTemplateName,
     showScrollTop,
+    canUndo,
+    canRedo,
+    undo,
+    redo,
     copyNotice,
     newParticipant,
     setNewParticipant,

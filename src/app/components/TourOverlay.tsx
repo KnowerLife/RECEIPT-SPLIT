@@ -1,4 +1,5 @@
 import { useI18n } from '../../shared/lib/i18n';
+import { useDialogA11y } from '../hooks/useDialogA11y';
 
 interface Props {
   tourStep: number | null;
@@ -7,6 +8,7 @@ interface Props {
 
 export function TourOverlay({ tourStep, setTourStep }: Props) {
   const { t } = useI18n();
+  const dialogRef = useDialogA11y(tourStep !== null, () => setTourStep(null));
   if (tourStep === null) return null;
 
   const steps = [
@@ -46,7 +48,14 @@ export function TourOverlay({ tourStep, setTourStep }: Props) {
     top + height + 12 + 220 < window.innerHeight ? top + height + 12 : Math.max(12, top - 220);
 
   return (
-    <div className="tour-overlay" role="dialog" aria-modal="true" aria-label={step.title}>
+    <div
+      ref={dialogRef}
+      className="tour-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label={step.title}
+      tabIndex={-1}
+    >
       <div className="tour-backdrop" onClick={() => setTourStep(null)} />
       <div className="tour-highlight" style={{ top, left, width, height }} />
       <div

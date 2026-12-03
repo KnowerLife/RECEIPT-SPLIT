@@ -1,6 +1,6 @@
 # RECEIPT-SPLIT receipt proxy (Cloudflare Worker)
 
-Production-ready proxy for receipt provider APIs. Keeps secrets server-side.
+Proxy for receipt provider APIs. Keeps secrets server-side.
 
 ## Deploy
 
@@ -21,7 +21,18 @@ Set `VITE_RECEIPT_API_URL` in frontend to the deployed worker URL.
 - `ALLOWED_ORIGINS` - comma-separated allowed origins
 - `RATE_LIMIT_PER_MINUTE` - basic per-IP rate limit (default 60)
 
+## Endpoints
+
+- `GET /health` - health/config status (no secrets), for uptime checks/monitoring.
+- `POST /` - resolve receipt by `qr` or `fn+fd+fp`.
+
+## Observability
+
+- Each response includes `x-request-id` (`cf-ray` when available).
+- Worker logs structured JSON events to console (`console.log`/`console.error`) with request id, path, duration, status.
+
 ## Notes
 
 - No secrets in frontend.
 - Real provider E2E is env-gated and should be run with valid tokens in a secure environment.
+- External uptime/alerting (e.g. Cloudflare Health Checks, Better Stack, Grafana) should be configured on the deployed `/health` endpoint.

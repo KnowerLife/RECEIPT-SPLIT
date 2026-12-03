@@ -9,6 +9,7 @@ import {
   mapOfdRuReceiptResponse,
   isOfdRuReceiptResponse,
 } from '../../src/adapters/receipt/api/ofdRuMapper';
+import { parseReceiptText } from '../../src/adapters/receipt/pdf/parsePdf';
 import type { Receipt } from '../../src/domain/model/types';
 
 function assertReceipt(receipt: Receipt) {
@@ -114,6 +115,40 @@ describe('broken receipt fixtures', () => {
       } catch (e) {
         expect(e).toBeInstanceOf(Error);
       }
+    }
+  });
+
+  it('broken JSON fixture is parseable but not a valid receipt shape', () => {
+    const raw = readFileSync(resolve(process.cwd(), 'tests/fixtures/broken/broken.json'), 'utf-8');
+    const parsed = JSON.parse(raw);
+    expect(parsed).toBeTruthy();
+    expect(Array.isArray((parsed as any).items)).toBe(false);
+  });
+});
+
+describe('pdf/image text adapter contracts', () => {
+  it('parseReceiptText returns valid Receipt and sets source', () => {
+    const text = `ООО "Тест"
+1: Молоко
+x 2 шт. 100.00
+Общая стоимость позиции с учетом скидок и наценок 200.00
+ИТОГ = 200.00`;
+    const receipt = parseReceiptText(text, 'pdf');
+    assertReceipt(receipt);
+    expect(receipt.meta.source).toBe('pdf');
+  });
+
+  it('parseReceiptText supports image source provenance', () => {
+    const receipt = parseReceiptText('garbage text without items', 'image');
+    assertReceipt(receipt);
+    expect(receipt.meta.source).toBe('image');
+    expect(receipt.items.length).toBe(0);
+  });
+
+  it('broken/empty text does not crash parseReceiptText', () => {
+    for (const input of ['', '   ', '\n\n', '???!!!', '0'.repeat(10000)]) {
+      const receipt = parseReceiptText(input, 'pdf');
+      assertReceipt(receipt);
     }
   });
 });

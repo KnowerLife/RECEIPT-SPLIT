@@ -100,8 +100,9 @@ export function ItemsSection(props: Props) {
             <button
               key={m}
               type="button"
+              role="radio"
               className={`btn ghost sm ${viewMode === m ? 'active' : ''}`}
-              aria-pressed={viewMode === m}
+              aria-checked={viewMode === m}
               onClick={() => changeView(m)}
               title={viewLabel[m]}
             >

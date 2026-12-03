@@ -2,6 +2,7 @@ import { type RefObject } from 'react';
 import type { Participant } from '../../domain/model/types';
 import { formatRub, sumCents } from '../../domain/money/cents';
 import { useI18n } from '../../shared/lib/i18n';
+import { useDialogA11y } from '../hooks/useDialogA11y';
 import { toneClass, type ImportPreview } from '../lib/helpers';
 
 interface Props {
@@ -51,6 +52,7 @@ export function SetupSection(props: Props) {
     onApplyPreview,
     setPreview,
   } = props;
+  const importDialogRef = useDialogA11y(importModalOpen, () => setImportModalOpen(false));
   return (
     <>
       <section className="section full" aria-labelledby="setup-title">
@@ -117,14 +119,18 @@ export function SetupSection(props: Props) {
       {importModalOpen ? (
         <div
           className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="import-modal-title"
           onClick={(e) => {
             if (e.target === e.currentTarget) setImportModalOpen(false);
           }}
         >
-          <div className="modal">
+          <div
+            ref={importDialogRef}
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="import-modal-title"
+            tabIndex={-1}
+          >
             <div className="modal-head">
               <div>
                 <h2 id="import-modal-title">{t('importModalTitle')}</h2>

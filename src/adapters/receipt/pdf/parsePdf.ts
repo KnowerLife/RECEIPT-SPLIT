@@ -48,7 +48,7 @@ function fixPdfSpacingArtifacts(text: string): string {
   return text.replace(/(^|[\s"'(])([А-ЯЁA-Z])\s([а-яёa-z]{2,})/gu, '$1$2$3');
 }
 
-export function parseReceiptText(text: string): Receipt {
+export function parseReceiptText(text: string, source: Receipt['meta']['source'] = 'pdf'): Receipt {
   const normalized = fixPdfSpacingArtifacts(
     text
       .replace(/\r/g, '')
@@ -209,7 +209,7 @@ export function parseReceiptText(text: string): Receipt {
     payments:
       totalCents > 0 ? [{ id: createId('pay'), participantId: '', amountCents: totalCents }] : [],
     meta: {
-      source: 'manual',
+      source,
       fn,
       fd,
       fp,
@@ -222,7 +222,5 @@ export function parseReceiptText(text: string): Receipt {
 
 export async function parsePdf(data: ArrayBuffer): Promise<Receipt> {
   const text = await extractPdfText(data);
-  const receipt = parseReceiptText(text);
-  receipt.meta.source = 'manual';
-  return receipt;
+  return parseReceiptText(text, 'pdf');
 }

@@ -80,7 +80,7 @@ RECEIPT-SPLIT помогает быстро и честно разделить �
 
 ### Сессии, PWA, UX
 
-- **Сессии и шаблоны** — сохранение/загрузка сессий, шаблоны участников (localStorage v2, миграция с v1).
+- **Сессии и шаблоны** — сохранение/загрузка сессий, шаблоны участников (localStorage v2, миграция с v1), undo/redo (Ctrl/⌘+Z, Shift+Ctrl/⌘+Z).
 - **PWA** — установка (иконка в шапке/футере при `beforeinstallprompt`), manifest, service worker, offline precache.
 - **Адаптивный UI** — desktop + mobile, receipt-paper стиль, тёмная тема.
 - **RU/EN**, тур «Как пользоваться», кнопка «Наверх».

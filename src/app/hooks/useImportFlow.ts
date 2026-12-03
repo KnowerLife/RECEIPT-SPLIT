@@ -26,6 +26,7 @@ interface Deps {
   setActiveReceiptId: (id: string) => void;
   lang: 'ru' | 'en';
   t: (key: any, vars?: any) => string;
+  pushHistory?: () => void;
 }
 
 export function useImportFlow({
@@ -36,6 +37,7 @@ export function useImportFlow({
   setActiveReceiptId,
   lang,
   t,
+  pushHistory,
 }: Deps) {
   const [importModalOpen, setImportModalOpen] = useState(false);
   const [ofdText, setOfdText] = useState('');
@@ -47,6 +49,7 @@ export function useImportFlow({
 
   function applyPreview(mode: 'append' | 'replace' = 'append') {
     if (!preview) return;
+    pushHistory?.();
     const groupId = createId('rg');
     const group: ReceiptGroup = {
       id: groupId,

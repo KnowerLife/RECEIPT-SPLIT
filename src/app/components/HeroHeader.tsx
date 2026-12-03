@@ -4,11 +4,15 @@ interface Props {
   lang: Lang;
   theme: 'light' | 'dark';
   canInstall: boolean;
+  canUndo: boolean;
+  canRedo: boolean;
   onInstall: () => void;
   onChangeLang: (lang: Lang) => void;
   onToggleTheme: () => void;
   onTour: () => void;
   onSessions: () => void;
+  onUndo: () => void;
+  onRedo: () => void;
   onReset: () => void;
 }
 
@@ -16,11 +20,15 @@ export function HeroHeader({
   lang,
   theme,
   canInstall,
+  canUndo,
+  canRedo,
   onInstall,
   onChangeLang,
   onToggleTheme,
   onTour,
   onSessions,
+  onUndo,
+  onRedo,
   onReset,
 }: Props) {
   const { t } = useI18n();
@@ -96,6 +104,26 @@ export function HeroHeader({
             <span className="btn-label">{t('installApp')}</span>
           </button>
         ) : null}
+        <button
+          className="btn ghost sm"
+          type="button"
+          onClick={onUndo}
+          disabled={!canUndo}
+          aria-label={t('undo')}
+          title={`${t('undo')} (Ctrl/⌘+Z)`}
+        >
+          ↶ {t('undo')}
+        </button>
+        <button
+          className="btn ghost sm"
+          type="button"
+          onClick={onRedo}
+          disabled={!canRedo}
+          aria-label={t('redo')}
+          title={`${t('redo')} (Ctrl/⌘+Shift+Z)`}
+        >
+          ↷ {t('redo')}
+        </button>
         <button className="btn ghost sm" type="button" onClick={onReset}>
           {t('reset')}
         </button>

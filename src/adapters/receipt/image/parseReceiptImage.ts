@@ -16,8 +16,7 @@ export async function ocrImageFile(file: File): Promise<string> {
 
 export async function parseReceiptImage(file: File): Promise<Receipt> {
   const text = await ocrImageFile(file);
-  const receipt = parseReceiptText(text);
-  receipt.meta.source = 'manual';
+  const receipt = parseReceiptText(text, 'image');
   if (receipt.items.length === 0) {
     throw new Error(
       'Не удалось распознать позиции на изображении. Попробуйте более чёткое фото или загрузите PDF/HTML.',

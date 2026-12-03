@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.0] - 2026-12-03
+
+### Added
+
+- Undo/redo внутри сессии: кнопки в шапке, горячие клавиши Ctrl/⌘+Z и Shift+Ctrl/⌘+Z.
+- Zod-схемы для валидации/нормализации storage и share-state на границах импорта (`src/domain/model/schemas.ts`).
+- Контрактные тесты для PDF text/image-source адаптеров и расширенные broken-fixture кейсы.
+- Worker proxy: `GET /health`, `x-request-id`, структурные логи, CORS для GET.
+
+### Changed
+
+- `ReceiptSource` расширен значениями `pdf`, `image`, `ofd-link`; PDF/OCR импорт сохраняет корректный source.
+- Улучшения a11y: skip link, focus trap/Escape для модалок, aria-атрибуты, контраст faint-текста, focus-visible для ссылок.
+
 ## [0.4.5] - 2026-12-03
 
 ### Fixed

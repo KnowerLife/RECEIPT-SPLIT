@@ -47,6 +47,10 @@ export function App() {
     newTemplateName,
     setNewTemplateName,
     showScrollTop,
+    canUndo,
+    canRedo,
+    undo,
+    redo,
     copyNotice,
     newParticipant,
     setNewParticipant,
@@ -109,14 +113,21 @@ export function App() {
   return (
     <I18nContext.Provider value={{ lang, t }}>
       <div className="page">
+        <a className="skip-link" href="#main-content">
+          {t('skipToContent')}
+        </a>
         <HeroHeader
           lang={lang}
           theme={theme}
           canInstall={!!deferredPrompt}
+          canUndo={canUndo}
+          canRedo={canRedo}
           onInstall={handleInstallApp}
           onChangeLang={changeLang}
           onToggleTheme={() => setTheme((th) => (th === 'dark' ? 'light' : 'dark'))}
           onTour={() => setTourStep(0)}
+          onUndo={undo}
+          onRedo={redo}
           onSessions={() => {
             setStorageV2State(loadStorageV2());
             setSessionModalOpen(true);
@@ -124,7 +135,7 @@ export function App() {
           onReset={resetAll}
         />
 
-        <main className="grid">
+        <main className="grid" id="main-content" tabIndex={-1}>
           <SetupSection
             participants={participants}
             newParticipant={newParticipant}

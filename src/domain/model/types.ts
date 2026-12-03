@@ -1,6 +1,7 @@
 export type MoneyCents = number;
 
-export type ReceiptSource = 'manual' | 'ofd-html' | 'qr' | 'csv' | 'api' | 'json';
+export type ReceiptSource =
+  'manual' | 'ofd-html' | 'qr' | 'csv' | 'api' | 'json' | 'pdf' | 'image' | 'ofd-link';
 
 export interface Participant {
   id: string;

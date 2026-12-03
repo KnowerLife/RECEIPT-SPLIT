@@ -1,5 +1,6 @@
 import jsQR from 'jsqr';
 import type { Participant, Receipt } from '../../domain/model/types';
+import { parseShareState } from '../../domain/model/schemas';
 import { createId } from '../../shared/lib/id';
 
 export const TONE_COUNT = 8;
@@ -149,7 +150,8 @@ export function decodeHashStateSync(hash: string): any | null {
   try {
     const raw = hash.replace(/^#/, '');
     if (!raw.startsWith('state=')) return null;
-    return JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(raw.slice(6))))));
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(raw.slice(6))))));
+    return parseShareState(parsed) ?? parsed;
   } catch {
     return null;
   }
@@ -161,7 +163,8 @@ export async function decodeHashState(hash: string): Promise<any | null> {
     if (raw.startsWith('s=')) {
       const json = await decompressString(raw.slice(2));
       const parsed = JSON.parse(json);
-      return parsed?.v === 2 ? expandState(parsed) : parsed;
+      const expanded = parsed?.v === 2 ? expandState(parsed) : parsed;
+      return parseShareState(expanded) ?? expanded;
     }
     if (raw.startsWith('state=')) return decodeHashStateSync(hash);
     return null;

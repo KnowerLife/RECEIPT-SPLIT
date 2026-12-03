@@ -1,4 +1,5 @@
 import { useI18n } from '../../shared/lib/i18n';
+import { useDialogA11y } from '../hooks/useDialogA11y';
 import type { ParticipantTemplate, StorageV2 } from '../../adapters/storage/localStorage';
 
 interface Props {
@@ -35,18 +36,24 @@ export function SessionsModal({
   onDeleteTemplate,
 }: Props) {
   const { t } = useI18n();
+  const dialogRef = useDialogA11y(open, onClose);
   if (!open) return null;
   return (
     <div
       className="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="sessions-title"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal" style={{ maxWidth: 'min(760px, 100%)' }}>
+      <div
+        ref={dialogRef}
+        className="modal"
+        style={{ maxWidth: 'min(760px, 100%)' }}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sessions-title"
+        tabIndex={-1}
+      >
         <div className="modal-head">
           <h2 id="sessions-title">{t('sessionsTemplates')}</h2>
           <button

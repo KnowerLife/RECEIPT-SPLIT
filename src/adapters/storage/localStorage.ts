@@ -1,4 +1,5 @@
 import type { Participant, ReceiptItem, Payment, ReceiptGroup } from '../../domain/model/types';
+import { parseStoredState } from '../../domain/model/schemas';
 
 const KEY = 'receiptsplit:v1';
 const KEY_V2 = 'receiptsplit:v2';
@@ -42,14 +43,15 @@ function defaultSession(state: StoredState): SavedSession {
   return { id: uid('sess'), name: 'Session 1', createdAt: now, updatedAt: now, state };
 }
 
-function normalizeState(raw: any): StoredState | null {
-  if (!raw || typeof raw !== 'object') return null;
+function normalizeState(raw: unknown): StoredState | null {
+  const parsed = parseStoredState(raw);
+  if (!parsed) return null;
   return {
-    participants: Array.isArray(raw.participants) ? raw.participants : [],
-    items: Array.isArray(raw.items) ? raw.items : [],
-    payments: Array.isArray(raw.payments) ? raw.payments : [],
-    payerId: typeof raw.payerId === 'string' ? raw.payerId : '',
-    receiptGroups: Array.isArray(raw.receiptGroups) ? raw.receiptGroups : [],
+    participants: parsed.participants as Participant[],
+    items: parsed.items as ReceiptItem[],
+    payments: parsed.payments as Payment[],
+    payerId: parsed.payerId,
+    receiptGroups: (parsed.receiptGroups ?? []) as ReceiptGroup[],
   };
 }
 
