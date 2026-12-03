@@ -1021,8 +1021,8 @@ export function App() {
             onDownloadPdf={downloadPdfReport}
             onShareSocial={shareToSocial}
           />
-          <LoadedReceiptsSection receiptGroups={receiptGroups} items={items} />{' '}
           <LoadedReceiptsSection receiptGroups={receiptGroups} items={items} />
+
           <SiteFooter
             canInstall={!!deferredPrompt}
             onInstall={handleInstallApp}
