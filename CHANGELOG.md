@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.5] - 2026-12-03
+
+### Fixed
+
+- Доделано покрытие иконок/манифеста для платформ: Web App Manifest, Windows Metro (`browserconfig.xml`, `mstile`), Safari pinned tab / MacBook Touch Bar (`mask-icon`), Apple Touch Icon, classic favicon (16/32/ico) и SVG favicon.
+- Отдельная maskable-иконка (`icon-maskable-512.png`) с безопасной зоной для PWA.
+
 ## [0.4.4] - 2026-12-03
 
 ### Added
