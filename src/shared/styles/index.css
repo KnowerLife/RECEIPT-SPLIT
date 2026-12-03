@@ -187,6 +187,8 @@ h1 {
   gap: 8px;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
+  margin-left: auto;
 }
 .grid {
   display: grid;
