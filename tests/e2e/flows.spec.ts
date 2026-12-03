@@ -22,6 +22,7 @@ test('mobile viewport renders without horizontal overflow', async ({ page }) => 
 
 test('keyboard-only can reach add participant and add item', async ({ page }) => {
   await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Разделить чек/ })).toBeVisible();
   const nameInput = page.getByLabel('Имя нового участника');
   await nameInput.focus();
   await nameInput.fill('Клавиатура');
@@ -43,7 +44,8 @@ test('keyboard-only can reach add participant and add item', async ({ page }) =>
 test('share summary copies and shows notice', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Поделиться итогом' }).click();
+  await expect(page.getByRole('heading', { name: /Разделить чек/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Копировать итог' }).click();
   await expect(page.getByRole('status')).toBeVisible();
 });
 

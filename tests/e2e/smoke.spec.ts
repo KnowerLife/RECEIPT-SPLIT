@@ -18,6 +18,7 @@ test('home page renders core sections', async ({ page }) => {
 
 test('can add participant and manual item', async ({ page }) => {
   await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Разделить чек/ })).toBeVisible();
   await page.getByLabel('Имя нового участника').fill('Тест');
   await page
     .getByRole('heading', { name: 'Участники' })
