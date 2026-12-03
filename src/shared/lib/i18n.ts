@@ -181,6 +181,7 @@ RECEIPT-SPLIT — статический веб-сервис для раздел
 
     tour: 'Как пользоваться',
     installApp: 'Установить приложение',
+    scrollToTop: 'Наверх',
     tourNext: 'Далее',
     tourBack: 'Назад',
     tourDone: 'Готово',
@@ -393,6 +394,7 @@ You can remove this data via browser settings ("Clear site data") or the "Reset"
 
     tour: 'How to use',
     installApp: 'Install app',
+    scrollToTop: 'Back to top',
     tourNext: 'Next',
     tourBack: 'Back',
     tourDone: 'Done',

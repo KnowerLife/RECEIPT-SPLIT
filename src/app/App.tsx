@@ -144,6 +144,7 @@ export function App() {
   const [sessionModalOpen, setSessionModalOpen] = useState(false);
   const [newSessionName, setNewSessionName] = useState('');
   const [newTemplateName, setNewTemplateName] = useState('');
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window === 'undefined') return 'light';
     try {
@@ -198,11 +199,20 @@ export function App() {
       e.preventDefault();
       setDeferredPrompt(e);
     };
+    const onInstalled = () => setDeferredPrompt(null);
     window.addEventListener('beforeinstallprompt', handler);
-    window.addEventListener('appinstalled', () => setDeferredPrompt(null));
+    window.addEventListener('appinstalled', onInstalled);
     return () => {
       window.removeEventListener('beforeinstallprompt', handler);
+      window.removeEventListener('appinstalled', onInstalled);
     };
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 400);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
@@ -900,6 +910,13 @@ export function App() {
     setStorageV2State(next);
   }
 
+  async function handleInstallApp() {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice?.catch(() => {});
+    setDeferredPrompt(null);
+  }
+
   function handleSaveTemplate() {
     const name = newTemplateName.trim() || `Template ${(storageV2?.templates.length || 0) + 1}`;
     const next = saveParticipantTemplate(name, participants);
@@ -941,6 +958,31 @@ export function App() {
     <I18nContext.Provider value={{ lang, t }}>
       <div className="page">
         <header className="hero">
+          {deferredPrompt ? (
+            <button
+              type="button"
+              className="hero-install"
+              onClick={handleInstallApp}
+              aria-label={t('installApp')}
+              title={t('installApp')}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </button>
+          ) : null}
           <div className="hero-main">
             <p className="eyebrow">{t('eyebrow')}</p>
             <div className="hero-brand">
@@ -973,19 +1015,7 @@ export function App() {
             <button className="btn ghost sm" type="button" onClick={() => setTourStep(0)}>
               {t('tour')}
             </button>
-            {deferredPrompt ? (
-              <button
-                className="btn secondary sm"
-                type="button"
-                onClick={async () => {
-                  deferredPrompt.prompt();
-                  await deferredPrompt.userChoice?.catch(() => {});
-                  setDeferredPrompt(null);
-                }}
-              >
-                {t('installApp')}
-              </button>
-            ) : null}
+
             <button
               className="btn ghost sm"
               type="button"
@@ -2057,6 +2087,31 @@ export function App() {
                 >
                   {t('footerCookies')}
                 </button>
+                {deferredPrompt ? (
+                  <button
+                    type="button"
+                    className="footer-install"
+                    onClick={handleInstallApp}
+                    aria-label={t('installApp')}
+                    title={t('installApp')}
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                  </button>
+                ) : null}
               </div>
             </div>
           </footer>
@@ -2359,6 +2414,28 @@ export function App() {
                 </div>
               );
             })()}
+
+          <button
+            type="button"
+            className={`scroll-top${showScrollTop ? ' visible' : ''}`}
+            aria-label={t('scrollToTop')}
+            title={t('scrollToTop')}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="18 15 12 9 6 15" />
+            </svg>
+          </button>
         </main>
       </div>
     </I18nContext.Provider>
