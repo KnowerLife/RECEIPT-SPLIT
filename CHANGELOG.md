@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.1] - 2026-12-03
+
+### Fixed
+
+- MAX шаринг: устаревший `max.ru/share` (404) заменён на безопасный fallback — текст+ссылка копируются в буфер, открывается `max.ru`.
+- В тексте шаринга/итога ссылка ведёт на `https://receipt-split.ru/` вместо репозитория (в т.ч. для VK).
+
 ## [0.4.0] - 2026-12-03
 
 ### Added
