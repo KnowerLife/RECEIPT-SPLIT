@@ -46,7 +46,7 @@ export function HeroHeader({
         </div>
         <p className="lead">{t('lead')}</p>
       </div>
-      <div className="hero-actions">
+      <div className="hero-actions" data-tour="header-actions">
         <button
           className="btn ghost sm"
           type="button"

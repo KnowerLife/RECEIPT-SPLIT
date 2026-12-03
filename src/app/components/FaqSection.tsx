@@ -7,6 +7,8 @@ const FAQ_KEYS: { q: TKey; a: TKey }[] = [
   { q: 'faqQ4', a: 'faqA4' },
   { q: 'faqQ5', a: 'faqA5' },
   { q: 'faqQ6', a: 'faqA6' },
+  { q: 'faqQ7', a: 'faqA7' },
+  { q: 'faqQ8', a: 'faqA8' },
 ];
 
 export function FaqSection() {

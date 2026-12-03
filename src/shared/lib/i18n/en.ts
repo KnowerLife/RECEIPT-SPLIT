@@ -202,6 +202,12 @@ You can remove this data via browser settings ("Clear site data") or the "Reset"
   tourStep5Title: '5. Get result',
   tourStep5Text:
     'See balances, minimal transfers, stats, share the result, download a PDF, or export CSV/JSON.',
+  tourStep6Title: '6. Undo and save',
+  tourStep6Text:
+    'Made a mistake? Use ↶ Undo / ↷ Redo or Ctrl/⌘+Z and Shift+Ctrl/⌘+Z. In Sessions, save calculations and participant templates for next time.',
+  tourStep7Title: '7. Share and install',
+  tourStep7Text:
+    'Share a link or send the result to VK/Telegram/WhatsApp/Max. You can install the PWA for quick access and basic offline use.',
   sessions: 'Sessions',
   sessionsTemplates: 'Sessions & templates',
   savedSessions: 'Saved sessions',
@@ -236,6 +242,12 @@ You can remove this data via browser settings ("Clear site data") or the "Reset"
     'Yes. The UI is mobile-friendly, supports PWA installation, and offers multiple item views: list, cards, compact, and matrix.',
   faqQ6: 'Is it free?',
   faqA6: 'Yes. RECEIPT-SPLIT is a free static-first service with open source code on GitHub.',
+  faqQ7: 'Can I undo an action?',
+  faqA7:
+    'Yes. Use ↶ Undo / ↷ Redo in the header, or keyboard shortcuts Ctrl/⌘+Z and Shift+Ctrl/⌘+Z. Undo history works within the current session.',
+  faqQ8: 'Can I save a calculation for later?',
+  faqA8:
+    'Yes. In Sessions & templates you can save the current calculation, load it later, rename or delete it. You can also save participant templates for recurring groups.',
   footerBugReport: 'Report a bug',
   footerSuggestions: 'Ideas & suggestions',
 } as const;

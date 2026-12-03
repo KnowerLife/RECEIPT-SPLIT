@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useI18n } from '../../shared/lib/i18n';
 import { useDialogA11y } from '../hooks/useDialogA11y';
 
@@ -9,7 +10,7 @@ interface Props {
 export function TourOverlay({ tourStep, setTourStep }: Props) {
   const { t } = useI18n();
   const dialogRef = useDialogA11y(tourStep !== null, () => setTourStep(null));
-  if (tourStep === null) return null;
+  const [, setTick] = useState(0);
 
   const steps = [
     {
@@ -33,9 +34,29 @@ export function TourOverlay({ tourStep, setTourStep }: Props) {
       title: t('tourStep5Title'),
       text: t('tourStep5Text'),
     },
+    {
+      sel: '[data-tour="header-actions"]',
+      title: t('tourStep6Title'),
+      text: t('tourStep6Text'),
+    },
+    {
+      sel: '[aria-labelledby="result-title"]',
+      title: t('tourStep7Title'),
+      text: t('tourStep7Text'),
+    },
   ];
-  const step = steps[tourStep];
-  const el = document.querySelector(step.sel) as HTMLElement | null;
+
+  const step = tourStep !== null ? steps[tourStep] : null;
+  const el = step ? (document.querySelector(step.sel) as HTMLElement | null) : null;
+
+  useEffect(() => {
+    if (!el) return;
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const id = window.setTimeout(() => setTick((t) => t + 1), 350);
+    return () => window.clearTimeout(id);
+  }, [el, tourStep]);
+
+  if (tourStep === null || !step) return null;
   const r = el?.getBoundingClientRect();
   const pad = 8;
   const top = r ? Math.max(0, r.top - pad) : 80;
