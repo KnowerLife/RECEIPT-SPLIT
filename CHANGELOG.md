@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.2] - 2026-12-04
+
+### Fixed
+
+- Исправлен краш тура «Как пользоваться» после 5 шага: синхронизированы селекторы в `useTour`, добавлены guard’ы.
+- Укреплён `TourOverlay`: кламп индекса, корректное отслеживание позиции подсветки при scroll/resize.
+- Исправлен 404 на неизвестных URL: `navigateFallbackDenylist` в Workbox, чтобы неизвестные пути отдавали `404.html`, а не SPA fallback.
+
 ## [0.5.1] - 2026-12-03
 
 ### Changed
