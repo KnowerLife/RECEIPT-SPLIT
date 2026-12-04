@@ -852,6 +852,13 @@
   padding-bottom: 6px;
   align-items: center;
 }
+.view-matrix .matrix-head .num {
+  text-align: right;
+  padding: 0 4px;
+}
+.view-matrix .matrix-head .small:not(.num):not(.center):not(.matrix-person-head) {
+  padding: 0 4px;
+}
 .view-matrix .center {
   display: flex;
   justify-content: center;
