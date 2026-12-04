@@ -336,10 +336,12 @@ export function ItemsSection(props: Props) {
                         className="matrix-head matrix-grid"
                         aria-hidden="true"
                         style={{
-                          gridTemplateColumns: `minmax(170px,1.6fr) 92px 64px repeat(${participants.length}, minmax(76px, 104px)) 32px`,
+                          gridTemplateColumns: `minmax(160px,1.4fr) 72px 96px 92px 64px repeat(${participants.length}, minmax(76px, 104px)) 32px`,
                         }}
                       >
                         <div className="small">{t('itemTitle')}</div>
+                        <div className="small num">{t('qty')}</div>
+                        <div className="small num">{t('price')}</div>
                         <div className="small num">{t('sum')}</div>
                         <div className="small center">{t('shared')}</div>
                         {participants.map((p) => (
@@ -510,7 +512,7 @@ export function ItemsSection(props: Props) {
                       }
 
                       if (viewMode === 'matrix') {
-                        const cols = `minmax(170px,1.6fr) 92px 64px repeat(${participants.length}, minmax(76px, 104px)) 32px`;
+                        const cols = `minmax(160px,1.4fr) 72px 96px 92px 64px repeat(${participants.length}, minmax(76px, 104px)) 32px`;
                         return (
                           <div
                             key={item.id}
@@ -524,14 +526,39 @@ export function ItemsSection(props: Props) {
                                 onChange={(e) => onUpdateItem(item.id, { name: e.target.value })}
                                 aria-label={`${t('itemTitle')} ${item.name}`}
                               />
-                              <div className="small">
-                                {item.quantity} × {formatRub(item.priceCents)}
-                                {unassigned ? (
-                                  <span className="warning" style={{ marginLeft: 6 }}>
-                                    {t('notAssigned')}
-                                  </span>
-                                ) : null}
-                              </div>
+                              {unassigned ? (
+                                <div className="small warning">{t('notAssigned')}</div>
+                              ) : null}
+                            </div>
+                            <div className="item-matrix-cell">
+                              <input
+                                type="text"
+                                inputMode="decimal"
+                                className="cell-num"
+                                value={String(item.quantity)}
+                                onChange={(e) => {
+                                  const q = Math.max(
+                                    0.001,
+                                    parseFloat(e.target.value.replace(',', '.')) || 1,
+                                  );
+                                  onUpdateItem(item.id, { quantity: q });
+                                }}
+                                aria-label={`${t('qty')} ${item.name}`}
+                              />
+                            </div>
+                            <div className="item-matrix-cell">
+                              <input
+                                type="text"
+                                inputMode="decimal"
+                                className="cell-num"
+                                value={(item.priceCents / 100).toFixed(2)}
+                                onChange={(e) =>
+                                  onUpdateItem(item.id, {
+                                    priceCents: rublesToCents(e.target.value),
+                                  })
+                                }
+                                aria-label={`${t('price')} ${item.name}`}
+                              />
                             </div>
                             <div className="item-matrix-sum">{formatRub(item.totalCents)}</div>
                             <div className="center">
