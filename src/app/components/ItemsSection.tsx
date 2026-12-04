@@ -131,8 +131,8 @@ export function ItemsSection(props: Props) {
         />
         <input
           type="number"
-          min="0"
-          step="0.001"
+          min="1"
+          step="1"
           value={itemQty}
           onChange={(e) => setItemQty(e.target.value)}
           placeholder={t('qty')}
@@ -415,12 +415,15 @@ export function ItemsSection(props: Props) {
                                 <input
                                   className="cell-num"
                                   type="number"
-                                  min="0.001"
-                                  step="0.001"
+                                  min="1"
+                                  step="1"
                                   value={item.quantity}
                                   onChange={(e) =>
                                     onUpdateItem(item.id, {
-                                      quantity: Math.max(0.001, Number(e.target.value) || 1),
+                                      quantity: Math.max(
+                                        1,
+                                        Math.round(Number(e.target.value) || 1),
+                                      ),
                                     })
                                   }
                                   aria-label={`${t('qty')} ${item.name}`}
@@ -478,12 +481,12 @@ export function ItemsSection(props: Props) {
                               <input
                                 className="cell-num"
                                 type="number"
-                                min="0.001"
-                                step="0.001"
+                                min="1"
+                                step="1"
                                 value={item.quantity}
                                 onChange={(e) =>
                                   onUpdateItem(item.id, {
-                                    quantity: Math.max(0.001, Number(e.target.value) || 1),
+                                    quantity: Math.max(1, Math.round(Number(e.target.value) || 1)),
                                   })
                                 }
                                 aria-label={`${t('qty')} ${item.name}`}
@@ -534,12 +537,12 @@ export function ItemsSection(props: Props) {
                               <input
                                 className="cell-num"
                                 type="number"
-                                min="0.001"
-                                step="0.001"
+                                min="1"
+                                step="1"
                                 value={item.quantity}
                                 onChange={(e) =>
                                   onUpdateItem(item.id, {
-                                    quantity: Math.max(0.001, Number(e.target.value) || 1),
+                                    quantity: Math.max(1, Math.round(Number(e.target.value) || 1)),
                                   })
                                 }
                                 aria-label={`${t('qty')} ${item.name}`}
@@ -625,12 +628,12 @@ export function ItemsSection(props: Props) {
                               <input
                                 className="cell-num"
                                 type="number"
-                                min="0.001"
-                                step="0.001"
+                                min="1"
+                                step="1"
                                 value={item.quantity}
                                 onChange={(e) =>
                                   onUpdateItem(item.id, {
-                                    quantity: Math.max(0.001, Number(e.target.value) || 1),
+                                    quantity: Math.max(1, Math.round(Number(e.target.value) || 1)),
                                   })
                                 }
                                 aria-label={`${t('qty')} ${item.name}`}

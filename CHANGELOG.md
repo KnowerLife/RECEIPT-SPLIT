@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.7] - 2026-12-04
+
+### Fixed
+
+- Количество позиций везде в UI изменяется целыми единицами (`step=1`, `min=1`, округление), вместо тысячных.
+
 ## [0.5.6] - 2026-12-04
 
 ### Fixed

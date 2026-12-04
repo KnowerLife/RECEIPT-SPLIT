@@ -430,7 +430,7 @@ export function useReceiptApp() {
   function addItem() {
     const name = itemName.trim();
     const priceCents = rublesToCents(itemPrice);
-    const quantity = Math.max(0.001, Number(itemQty.replace(',', '.')) || 1);
+    const quantity = Math.max(1, Math.round(Number(itemQty.replace(',', '.')) || 1));
     if (!name || priceCents <= 0) return;
     pushHistory();
     const totalCents = Math.round(priceCents * quantity);
