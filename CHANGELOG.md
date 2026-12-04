@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.3] - 2026-12-04
+
+### Changed
+
+- Футер PDF-отчёта приведён к стилю футера сайта (бренд, заметка, ссылки), без «Политика конфиденциальности» и «Политика cookie».
+
 ## [0.5.2] - 2026-12-04
 
 ### Fixed

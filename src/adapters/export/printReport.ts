@@ -101,8 +101,9 @@ export function openPrintReport(data: ReportData) {
   .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
   .stat{border:1px dashed var(--border);padding:6px 8px;display:flex;justify-content:space-between;gap:8px;background:#f7f1e8;font-size:11px}
   .stat .k{color:var(--muted);font-size:10px} .stat .v{font-weight:700;text-align:right;font-size:11px}
-  .foot{font-size:10px;color:var(--muted);text-align:center;margin-top:2px;line-height:1.5}
+  .foot{font-size:10px;color:var(--muted);text-align:center;margin-top:2px;line-height:1.5;border-top:1px dashed var(--border);padding-top:10px;display:grid;gap:4px;justify-items:center}
   .foot a{color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;align-items:center}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @page{size:A4;margin:8mm}
   @media print{body{background:#fff;padding:0}.page{max-width:none;gap:8px}.card{box-shadow:none;padding:10px} h1{font-size:20px}}
@@ -143,8 +144,15 @@ export function openPrintReport(data: ReportData) {
   </div>
 
   <div class="foot">
-    <div>© ${new Date().getFullYear()} RECEIPT-SPLIT</div>
-    <div>Developer: <a href="https://github.com/KnowerLife">github.com/KnowerLife</a> · Repository: <a href="https://github.com/KnowerLife/RECEIPT-SPLIT">github.com/KnowerLife/RECEIPT-SPLIT</a></div>
+    <div>© ${new Date().getFullYear()} RECEIPT-SPLIT · ${esc(t('footerRights'))}</div>
+    <div>${esc(t('footerNoStorage'))}</div>
+    <div class="foot-links">
+      <a href="https://github.com/KnowerLife" target="_blank" rel="noopener noreferrer">${esc(t('footerDev'))}</a>
+      <a href="https://github.com/KnowerLife/RECEIPT-SPLIT" target="_blank" rel="noopener noreferrer">${esc(t('footerRepo'))}</a>
+      <a href="https://receipt-split.ru/#faq" target="_blank" rel="noopener noreferrer">${esc(t('faq'))}</a>
+      <a href="https://github.com/KnowerLife/RECEIPT-SPLIT/issues/new?template=bug_report.yml" target="_blank" rel="noopener noreferrer">${esc(t('footerBugReport'))}</a>
+      <a href="https://github.com/KnowerLife/RECEIPT-SPLIT/issues/new?template=feature_request.yml" target="_blank" rel="noopener noreferrer">${esc(t('footerSuggestions'))}</a>
+    </div>
   </div>
 </div>
 <script>window.onload=()=>{setTimeout(()=>window.print(),250)};</script>
