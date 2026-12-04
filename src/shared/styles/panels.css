@@ -844,7 +844,8 @@
   gap: 8px;
   align-items: center;
   padding: 8px 0;
-  min-width: max-content;
+  width: max-content;
+  min-width: 100%;
 }
 .view-matrix .matrix-head {
   border-bottom: 1px dashed var(--border);
