@@ -532,25 +532,26 @@ export function ItemsSection(props: Props) {
                             </div>
                             <div className="item-matrix-cell">
                               <input
-                                type="text"
-                                inputMode="decimal"
                                 className="cell-num"
-                                value={String(item.quantity)}
-                                onChange={(e) => {
-                                  const q = Math.max(
-                                    0.001,
-                                    parseFloat(e.target.value.replace(',', '.')) || 1,
-                                  );
-                                  onUpdateItem(item.id, { quantity: q });
-                                }}
+                                type="number"
+                                min="0.001"
+                                step="0.001"
+                                value={item.quantity}
+                                onChange={(e) =>
+                                  onUpdateItem(item.id, {
+                                    quantity: Math.max(0.001, Number(e.target.value) || 1),
+                                  })
+                                }
                                 aria-label={`${t('qty')} ${item.name}`}
+                                title={t('qty')}
                               />
                             </div>
                             <div className="item-matrix-cell">
                               <input
-                                type="text"
-                                inputMode="decimal"
                                 className="cell-num"
+                                type="number"
+                                min="0"
+                                step="0.01"
                                 value={(item.priceCents / 100).toFixed(2)}
                                 onChange={(e) =>
                                   onUpdateItem(item.id, {
@@ -558,6 +559,7 @@ export function ItemsSection(props: Props) {
                                   })
                                 }
                                 aria-label={`${t('price')} ${item.name}`}
+                                title={t('price')}
                               />
                             </div>
                             <div className="item-matrix-sum">{formatRub(item.totalCents)}</div>

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.5] - 2026-12-04
+
+### Fixed
+
+- Матрица позиций: поля количества и цены переведены на `number` input со спиннерами/шагом (как в списке).
+
 ## [0.5.4] - 2026-12-04
 
 ### Fixed
