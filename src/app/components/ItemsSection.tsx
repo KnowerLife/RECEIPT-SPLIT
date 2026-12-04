@@ -336,7 +336,7 @@ export function ItemsSection(props: Props) {
                         className="matrix-head matrix-grid"
                         aria-hidden="true"
                         style={{
-                          gridTemplateColumns: `minmax(160px,1.4fr) 72px 96px 92px 64px repeat(${participants.length}, minmax(76px, 104px)) 32px`,
+                          gridTemplateColumns: `minmax(160px, 1fr) 72px 96px 92px 64px repeat(${participants.length}, minmax(76px, 104px)) 32px`,
                         }}
                       >
                         <div className="small">{t('itemTitle')}</div>
@@ -515,7 +515,7 @@ export function ItemsSection(props: Props) {
                       }
 
                       if (viewMode === 'matrix') {
-                        const cols = `minmax(160px,1.4fr) 72px 96px 92px 64px repeat(${participants.length}, minmax(76px, 104px)) 32px`;
+                        const cols = `minmax(160px, 1fr) 72px 96px 92px 64px repeat(${participants.length}, minmax(76px, 104px)) 32px`;
                         return (
                           <div
                             key={item.id}
