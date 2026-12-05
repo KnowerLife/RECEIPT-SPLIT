@@ -156,30 +156,34 @@ RECEIPT-SPLIT is a static web service for splitting receipts. It runs in your br
 - Receipt data, participants, assignments, and payments you enter or import.
 - Interface settings (language, theme).
 - Technical data your browser/hosting may process by default (IP address, web server logs) depends on GitHub Pages/CDN infrastructure, not the app logic.
+- Visit analytics data: the site uses Yandex Metrica (counter 114893735) to collect anonymized/aggregated visit statistics, on-page interactions, referrers, and browser/device technical parameters.
 
 3. Where data is stored
-Entered data and settings are stored locally in your browser localStorage. When using "Share", state may be encoded in a link hash — that link is shared only with people you send it to.
+Entered data and settings are stored locally in your browser localStorage. When using "Share", state may be encoded in a link hash — that link is shared only with people you send it to. Analytics data is processed by Yandex under Yandex policies.
 
 4. Third parties
-The app does not send your receipts to a RECEIPT-SPLIT server because there is no data storage backend. When importing from external links/OFD or using an external API (if configured), requests may go to those external services.
+The app does not send your receipts to a RECEIPT-SPLIT server because there is no data storage backend. When importing from external links/OFD or using an external API (if configured), requests may go to those external services. For analytics, pages load the Yandex Metrica counter (mc.yandex.ru), which may transmit visit data to Yandex.
 
 5. Cookies
-RECEIPT-SPLIT does not use cookies for tracking or advertising. Browser technical mechanisms may be used (localStorage, cache storage for PWA).
+RECEIPT-SPLIT uses local browser technologies (localStorage, cache storage for PWA). The Yandex Metrica counter may set cookies and use browser local storage for analytics (including Webvisor, click map, and link tracking). See the Cookie Policy for details.
 
 6. Your rights
-You can clear data anytime using "Reset" or by clearing site data in your browser.
+You can clear data anytime using "Reset" or by clearing site data in your browser. You can also limit/delete cookies in browser settings or use tracker-blocking tools.
 
 7. Contacts
 Developer: https://github.com/KnowerLife
 Repository: https://github.com/KnowerLife/RECEIPT-SPLIT`,
   cookiesTitle: 'Cookie Policy',
-  cookiesText: `RECEIPT-SPLIT does not set its own cookies for analytics, advertising, or tracking.
+  cookiesText: `RECEIPT-SPLIT uses local browser technologies and a third-party analytics counter.
 
-Local browser technologies used:
+Local browser technologies (required for the app):
 - localStorage — to save receipt, participants, language/theme settings.
 - Cache Storage/Service Worker — for PWA and offline caching of static files (if supported by browser).
 
-You can remove this data via browser settings ("Clear site data") or the "Reset" button in the interface.`,
+Third-party cookies/technologies (analytics):
+- Yandex Metrica (counter 114893735) — may set cookies and use local storage for visit accounting, statistics, Webvisor, click map, and link tracking. Data is processed by Yandex under its terms and privacy policy.
+
+You can remove cookies and site data via browser settings ("Clear site data") or the "Reset" button in the interface (removes app data from localStorage).`,
 
   tour: 'How to use',
   installApp: 'Install app',

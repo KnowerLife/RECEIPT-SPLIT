@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.10] - 2026-12-05
+
+### Added
+
+- Добавлен счётчик Яндекс Метрики (114893735) на `index.html` и `404.html`.
+
+### Changed
+
+- Обновлены Политика конфиденциальности и Политика cookie (RU/EN + 404.html): раскрыто использование Яндекс Метрики и cookie/локального хранилища аналитики.
+
 ## [0.5.9] - 2026-12-04
 
 ### Fixed
