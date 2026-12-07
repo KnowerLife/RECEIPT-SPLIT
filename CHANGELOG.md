@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.12] - 2026-12-07
+
+### Changed
+
+- Обновлён ID Google Tag Manager: `GTM-5T3XTCKX` → `GTM-5S2LF445` (в `index.html`, `404.html`, политиках RU/EN).
+
 ## [0.5.11] - 2026-12-07
 
 ### Added

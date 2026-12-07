@@ -156,7 +156,7 @@ RECEIPT-SPLIT is a static web service for splitting receipts. It runs in your br
 - Receipt data, participants, assignments, and payments you enter or import.
 - Interface settings (language, theme).
 - Technical data your browser/hosting may process by default (IP address, web server logs) depends on GitHub Pages/CDN infrastructure, not the app logic.
-- Visit analytics data: the site uses Yandex Metrica (counter 114893735) and Google Tag Manager (GTM-5T3XTCKX) to collect visit statistics, on-page interactions, referrers, and browser/device technical parameters.
+- Visit analytics data: the site uses Yandex Metrica (counter 114893735) and Google Tag Manager (GTM-5S2LF445) to collect visit statistics, on-page interactions, referrers, and browser/device technical parameters.
 
 3. Where data is stored
 Entered data and settings are stored locally in your browser localStorage. When using "Share", state may be encoded in a link hash — that link is shared only with people you send it to. Analytics data is processed by Yandex under Yandex policies.
@@ -182,7 +182,7 @@ Local browser technologies (required for the app):
 
 Third-party cookies/technologies (analytics):
 - Yandex Metrica (counter 114893735) — may set cookies and use local storage for visit accounting, statistics, Webvisor, click map, and link tracking. Data is processed by Yandex under its terms and privacy policy.
-- Google Tag Manager / Google tags (GTM-5T3XTCKX) — may load Google code and set cookies/use local storage for visit and event accounting. Data is processed by Google under its terms and privacy policy.
+- Google Tag Manager / Google tags (GTM-5S2LF445) — may load Google code and set cookies/use local storage for visit and event accounting. Data is processed by Google under its terms and privacy policy.
 
 You can remove cookies and site data via browser settings ("Clear site data") or the "Reset" button in the interface (removes app data from localStorage).`,
 
