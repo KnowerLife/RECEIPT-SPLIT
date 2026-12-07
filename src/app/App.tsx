@@ -12,6 +12,7 @@ import { PaymentsSection } from './components/PaymentsSection';
 import { ItemsSection } from './components/ItemsSection';
 import { SetupSection } from './components/SetupSection';
 import { FaqSection } from './components/FaqSection';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 
 export function App() {
   const app = useReceiptApp();
@@ -219,6 +220,7 @@ export function App() {
             onInstall={handleInstallApp}
             onPolicy={setPolicyModal}
           />
+          <CookieConsentBanner onPolicy={setPolicyModal} />
           <SessionsModal
             open={sessionModalOpen}
             onClose={() => setSessionModalOpen(false)}

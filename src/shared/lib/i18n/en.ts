@@ -148,6 +148,11 @@ export const en = {
   footerCookies: 'Cookie Policy',
   footerNoStorage:
     'This site does not store your data on a server: calculations and settings are saved only in your browser (localStorage).',
+  cookieBannerText:
+    'We use cookies and analytics services (Yandex Metrica, Google Tag Manager) to understand how the site is used. Your receipt data stays in your browser.',
+  cookieAccept: 'Accept',
+  cookieDecline: 'Decline',
+  cookieLearnMore: 'Learn more',
   privacyTitle: 'Privacy Policy',
   privacyText: `1. General
 RECEIPT-SPLIT is a static web service for splitting receipts. It runs in your browser and has no backend server for storing user data.

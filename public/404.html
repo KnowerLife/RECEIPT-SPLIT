@@ -226,58 +226,69 @@
           padding: 16px;
         }
       }
-    </style>
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-      (function (m, e, t, r, i, k, a) {
-        m[i] =
-          m[i] ||
-          function () {
-            (m[i].a = m[i].a || []).push(arguments);
-          };
-        m[i].l = 1 * new Date();
-        for (var j = 0; j < document.scripts.length; j++) {
-          if (document.scripts[j].src === r) {
-            return;
-          }
-        }
-        ((k = e.createElement(t)),
-          (a = e.getElementsByTagName(t)[0]),
-          (k.async = 1),
-          (k.src = r),
-          a.parentNode.insertBefore(k, a));
-      })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=114893735', 'ym');
-      ym(114893735, 'init', {
-        ssr: true,
-        webvisor: true,
-        clickmap: true,
-        ecommerce: 'dataLayer',
-        referrer: document.referrer,
-        url: location.href,
-        accurateTrackBounce: true,
-        trackLinks: true,
-      });
-    </script>
-    <!-- /Yandex.Metrika counter -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5S2LF445"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
+      .cookie-banner {
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        z-index: 1200;
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 14px 16px;
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
       }
-      gtag('js', new Date());
-    </script>
+      .cookie-banner-text {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+        flex: 1 1 320px;
+        color: var(--muted);
+      }
+      .cookie-banner-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-left: auto;
+      }
+      .btn.secondary {
+        background: transparent;
+        color: var(--ink);
+      }
+      .policy-btn {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        text-decoration: underline;
+        cursor: pointer;
+        font: inherit;
+        padding: 8px 4px;
+      }
+      @media (max-width: 640px) {
+        .cookie-banner {
+          left: 10px;
+          right: 10px;
+          bottom: 10px;
+          padding: 12px;
+          gap: 12px;
+        }
+        .cookie-banner-actions {
+          width: 100%;
+          justify-content: flex-end;
+        }
+      }
+    </style>
   </head>
   <body>
-    <noscript>
-      <div>
-        <img
-          src="https://mc.yandex.ru/watch/114893735"
-          style="position: absolute; left: -9999px"
-          alt=""
-        />
-      </div>
-    </noscript>
     <main>
       <div class="card" role="main">
         <img src="/icon.svg" alt="" width="64" height="64" class="logo" />
@@ -342,6 +353,103 @@
         <div class="policy-text" id="policy-text"></div>
       </div>
     </div>
+    <div
+      class="cookie-banner"
+      id="cookie-banner"
+      style="display: none"
+      role="dialog"
+      aria-live="polite"
+      aria-label="Политика cookie"
+    >
+      <p class="cookie-banner-text">
+        Мы используем cookies и аналитические сервисы (Яндекс Метрика, Google Tag Manager), чтобы
+        понимать, как пользуются сайтом. Данные чеков остаются в вашем браузере.
+      </p>
+      <div class="cookie-banner-actions">
+        <button type="button" class="policy-btn" id="cookie-more">Подробнее</button>
+        <button type="button" class="btn secondary" id="cookie-decline">Отклонить</button>
+        <button type="button" class="btn" id="cookie-accept">Принять</button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var CONSENT_KEY = 'receipt-split-cookie-consent';
+        function readConsent() {
+          try {
+            var v = localStorage.getItem(CONSENT_KEY);
+            return v === 'accepted' || v === 'declined' ? v : null;
+          } catch (e) {
+            return null;
+          }
+        }
+        function writeConsent(v) {
+          try {
+            localStorage.setItem(CONSENT_KEY, v);
+          } catch (e) {}
+        }
+        function loadAnalytics() {
+          if (window.__rsAnalyticsLoaded) return;
+          window.__rsAnalyticsLoaded = true;
+          (function (m, e, t, r, i, k, a) {
+            m[i] =
+              m[i] ||
+              function () {
+                (m[i].a = m[i].a || []).push(arguments);
+              };
+            m[i].l = 1 * new Date();
+            for (var j = 0; j < document.scripts.length; j++) {
+              if (document.scripts[j].src === r) {
+                return;
+              }
+            }
+            ((k = e.createElement(t)),
+              (a = e.getElementsByTagName(t)[0]),
+              (k.async = 1),
+              (k.src = r),
+              a.parentNode.insertBefore(k, a));
+          })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=114893735', 'ym');
+          ym(114893735, 'init', {
+            ssr: true,
+            webvisor: true,
+            clickmap: true,
+            ecommerce: 'dataLayer',
+            referrer: document.referrer,
+            url: location.href,
+            accurateTrackBounce: true,
+            trackLinks: true,
+          });
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          window.gtag = gtag;
+          gtag('js', new Date());
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5S2LF445';
+          document.head.appendChild(s);
+        }
+        var banner = document.getElementById('cookie-banner');
+        var consent = readConsent();
+        if (consent === 'accepted') {
+          loadAnalytics();
+        } else if (consent === null) {
+          banner.style.display = 'flex';
+        }
+        document.getElementById('cookie-accept').addEventListener('click', function () {
+          writeConsent('accepted');
+          loadAnalytics();
+          banner.style.display = 'none';
+        });
+        document.getElementById('cookie-decline').addEventListener('click', function () {
+          writeConsent('declined');
+          banner.style.display = 'none';
+        });
+        document.getElementById('cookie-more').addEventListener('click', function () {
+          window.__openPolicy && window.__openPolicy('cookies');
+        });
+      })();
+    </script>
     <script>
       (function () {
         var policies = {
@@ -397,6 +505,7 @@ RECEIPT-SPLIT — статический веб-сервис для раздел
           text.textContent = d.text;
           backdrop.classList.add('open');
         }
+        window.__openPolicy = open;
         function close() {
           backdrop.classList.remove('open');
         }

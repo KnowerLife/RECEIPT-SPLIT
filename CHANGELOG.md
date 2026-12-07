@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.13] - 2026-12-07
+
+### Added
+
+- Плашка подтверждения cookie/аналитики (принять/отклонить/подробнее) в приложении и на `404.html`.
+
+### Changed
+
+- Яндекс Метрика и Google Tag Manager загружаются только после согласия пользователя; статические счётчики удалены из HTML.
+
 ## [0.5.12] - 2026-12-07
 
 ### Changed
