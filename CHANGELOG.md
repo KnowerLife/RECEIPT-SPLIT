@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.11] - 2026-12-07
+
+### Added
+
+- Добавлен Google Tag Manager (`GTM-5T3XTCKX`) на `index.html` и `404.html`.
+
+### Changed
+
+- Обновлены Политика конфиденциальности и Политика cookie (RU/EN + 404.html): раскрыто использование Google Tag Manager / Google-тегов.
+
 ## [0.5.10] - 2026-12-05
 
 ### Added
