@@ -18,12 +18,24 @@
     <meta name="msapplication-config" content="/browserconfig.xml" />
     <style>
       :root {
+        color-scheme: light;
         --bg: #efe8dd;
         --paper: #fffdf8;
+        --surface-soft: #f7f1e8;
         --ink: #1f1a17;
         --muted: #6b635b;
         --border: #d7cdc0;
         --shadow: 0 1px 2px rgba(31, 26, 23, 0.05), 0 8px 24px rgba(31, 26, 23, 0.06);
+      }
+      html[data-theme='dark'] {
+        color-scheme: dark;
+        --bg: #1a1714;
+        --paper: #25211d;
+        --surface-soft: #2d2823;
+        --ink: #f3ede3;
+        --muted: #c2b8ab;
+        --border: #4a4238;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
       }
       * {
         box-sizing: border-box;
@@ -90,7 +102,7 @@
         padding: 0 16px;
         border: 1px solid var(--ink);
         background: var(--ink);
-        color: #fffdf8;
+        color: var(--paper);
         text-decoration: none;
         font: inherit;
         font-size: 12px;
@@ -146,8 +158,9 @@
       }
       .site-footer-links a:hover,
       .link-btn:hover {
-        color: #7a5c3a;
-        border-bottom-color: #7a5c3a;
+        color: var(--ink);
+        border-bottom-color: var(--ink);
+        opacity: 0.8;
       }
       .modal-backdrop {
         position: fixed;
@@ -263,6 +276,11 @@
       .btn.secondary {
         background: transparent;
         color: var(--ink);
+        border-color: var(--border);
+      }
+      .btn.secondary:hover {
+        background: var(--surface-soft);
+        opacity: 1;
       }
       .policy-btn {
         border: 0;
@@ -272,6 +290,9 @@
         cursor: pointer;
         font: inherit;
         padding: 8px 4px;
+      }
+      .policy-btn:hover {
+        color: var(--ink);
       }
       @media (max-width: 640px) {
         .cookie-banner {
@@ -289,6 +310,14 @@
     </style>
   </head>
   <body>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('receiptsplit:theme');
+          if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
     <main>
       <div class="card" role="main">
         <img src="/icon.svg" alt="" width="64" height="64" class="logo" />

@@ -57,10 +57,10 @@ export function CookieConsentBanner({ onPolicy }: Props) {
         <button type="button" className="link-btn cookie-link" onClick={() => onPolicy('cookies')}>
           {t('cookieLearnMore')}
         </button>
-        <button type="button" className="btn-secondary" onClick={decline}>
+        <button type="button" className="btn secondary" onClick={decline}>
           {t('cookieDecline')}
         </button>
-        <button type="button" className="btn-primary" onClick={accept}>
+        <button type="button" className="btn" onClick={accept}>
           {t('cookieAccept')}
         </button>
       </div>

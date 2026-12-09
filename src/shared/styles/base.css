@@ -1088,11 +1088,11 @@ details.compact[open] > summary {
   max-width: 980px;
   margin: 0 auto;
   padding: 14px 16px;
-  background: var(--paper, #fffdf8);
-  color: var(--text, #1f1a17);
-  border: 1px solid var(--border, #d7cdc0);
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-lg);
   display: flex;
   gap: 16px;
   align-items: center;
@@ -1105,6 +1105,7 @@ details.compact[open] > summary {
   line-height: 1.5;
   flex: 1 1 320px;
   min-width: 0;
+  color: var(--text-muted);
 }
 .cookie-banner-actions {
   display: flex;
@@ -1113,8 +1114,16 @@ details.compact[open] > summary {
   flex-wrap: wrap;
   margin-left: auto;
 }
-.cookie-link {
+.cookie-banner .cookie-link {
   font-size: 13px;
+  color: var(--text-muted);
+  padding: 8px 4px;
+}
+.cookie-banner .cookie-link:hover {
+  color: var(--text);
+}
+.cookie-banner .btn {
+  min-width: 110px;
 }
 @media (max-width: 640px) {
   .cookie-banner {
@@ -1127,5 +1136,9 @@ details.compact[open] > summary {
   .cookie-banner-actions {
     width: 100%;
     justify-content: flex-end;
+  }
+  .cookie-banner .btn {
+    min-width: 0;
+    flex: 1 1 auto;
   }
 }
